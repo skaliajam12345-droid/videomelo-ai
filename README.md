@@ -32,3 +32,7 @@ Run `supabase/migrations/003_ultimate_monetization.sql` after 002. Adds, preserv
 - **Legal pages**: Privacy, Terms, Refund, Cookie, Affiliate Disclosure, About, Contact — editable in Admin (`legal_pages`).
 - **Payments placeholder (secure)**: `POST /api/payments/checkout` validates item/price server-side and returns honest 503 until `PAYMENT_PROVIDER`+`PAYMENT_SECRET_KEY` (Vercel env, server-only) and a tested adapter exist — nothing is charged. `POST /api/payments/webhook` verifies HMAC-SHA256 (`x-videomelo-signature`, `PAYMENT_WEBHOOK_SECRET`) and calls service-role-only `process_verified_payment` (idempotent; handles paid/failed/refunded, membership + credits + verified revenue). Frontend success is never trusted.
 Remaining owner config: run migration 003, AdSense approval + publisher/slot IDs, payment provider account + adapter + webhook secret + `SUPABASE_SERVICE_ROLE_KEY` in Vercel, affiliate/sponsor content.
+
+
+## Admin functionality + mobile fix (migration 004)
+Run `supabase/migrations/004_admin_functionality_mobile.sql` after 003. Affiliate edit/delete/enable with https URL validation (UI + DB check constraints), sponsored edit/delete/approve/pause/reject/remove with start/end dates, admin credit transaction + daily-reward history with type filters, idempotent admin credit adjustment (duplicate clicks/retries apply once), revenue CSV export scoped to the selected 7/30/90-day range, responsive hamburger mobile navigation (no horizontal overflow), 16px inputs. Existing data/features preserved; no fake revenue/users/transactions.
