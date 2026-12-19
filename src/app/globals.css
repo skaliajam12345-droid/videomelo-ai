@@ -1,5 +1,5 @@
 @import "tailwindcss";
-body{background:#070b1f;color:#f1f5f9;font-family:Inter,system-ui,sans-serif}
+html,body{overflow-x:hidden}body{background:#070b1f;color:#f1f5f9;font-family:Inter,system-ui,sans-serif}
 .wrap{max-width:72rem;margin:auto;padding:2rem 1rem 5rem}
 .h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:900;line-height:1.05}
 .h2{font-size:1.6rem;font-weight:800;margin:2rem 0 1rem}
@@ -10,3 +10,5 @@ body{background:#070b1f;color:#f1f5f9;font-family:Inter,system-ui,sans-serif}
 .grad{background:linear-gradient(90deg,#c084fc,#60a5fa);-webkit-background-clip:text;color:transparent}
 
 button:disabled{opacity:.5}img,video{max-width:100%}@media(max-width:640px){.wrap{padding:1.25rem .9rem 4rem}.card{padding:1rem}}
+
+.input{font-size:16px;min-height:2.75rem}button,a.btn,a.btn-ghost{touch-action:manipulation}.card{overflow-wrap:anywhere}select.input,textarea.input{max-width:100%}
