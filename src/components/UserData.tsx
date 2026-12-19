@@ -4,6 +4,7 @@ import Link from "next/link";
 import {getSupabase,ADMIN_EMAIL} from "@/lib/supabase/client";
 import AdSlot from "./AdSlot";
 import AdminMonetization from "./AdminMonetization";
+import ProviderStatus from "./ProviderStatus";
 import {ReferralCard,CreditStore,money} from "./monetization";
 
 type Kind="dashboard"|"wallet"|"videos"|"admin"|"settings";
@@ -130,7 +131,7 @@ export default function UserData({kind}:{kind:Kind}){
   {stats?.daily_activity&&<div className="card mt-4"><b>Daily user activity (7 days)</b>
    <div className="grid gap-1 mt-3 text-sm">{stats.daily_activity.map((d:any)=>
     <div key={d.day} className="flex justify-between gap-3"><span className="muted">{d.day}</span><span>{d.signups} signups · {d.videos} videos</span></div>)}</div></div>}
-  <AdminMonetization/>
+  <ProviderStatus/><AdminMonetization/>
   <h2 className="h2">User Management ({totalUsers})</h2>
   <label className="block">Search users<input className="input" value={search}
    onChange={e=>{setSearch(e.target.value);setPage(0);}} placeholder="email…"/></label>
