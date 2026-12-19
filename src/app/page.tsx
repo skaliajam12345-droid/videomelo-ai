@@ -10,4 +10,4 @@ export default function Home(){return <main className="wrap">
  <h2 className="h2">How It Works</h2><div className="grid md:grid-cols-3 gap-4">{["Write a prompt or upload an image","Choose duration and aspect ratio","Save the project — real rendering arrives with a provider API"].map((s,i)=><div className="card" key={s}><b className="text-fuchsia-300">{i+1}.</b> {s}</div>)}</div>
  <div className="mt-8"><AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}/></div>
  <h2 className="h2">FAQ</h2><div className="grid gap-3"><div className="card"><b>Is generation real yet?</b><p className="muted">No. Demo Mode saves projects honestly until a provider is tested and connected.</p></div>
- <div className="card"><b>Free credits?</b><p className="muted">10 signup credits, demo charges 0.</p></div></div></main>}
+ <div className="card"><b>Free credits?</b><p className="muted">50 signup credits + 10 daily reward credits, demo charges 0.</p></div></div></main>}

@@ -4,7 +4,9 @@ body{background:#070b1f;color:#f1f5f9;font-family:Inter,system-ui,sans-serif}
 .h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:900;line-height:1.05}
 .h2{font-size:1.6rem;font-weight:800;margin:2rem 0 1rem}
 .muted{color:#94a3b8}.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:1.25rem;padding:1.25rem}
-.btn{display:inline-block;background:linear-gradient(90deg,#7c3aed,#2563eb);color:white;font-weight:700;padding:.65rem 1.1rem;border-radius:999px}
-.btn-ghost{border:1px solid rgba(255,255,255,.2);padding:.6rem 1rem;border-radius:999px}
+.btn{display:inline-block;min-height:2.75rem;background:linear-gradient(90deg,#7c3aed,#2563eb);color:white;font-weight:700;padding:.65rem 1.1rem;border-radius:999px}
+.btn-ghost{display:inline-flex;align-items:center;min-height:2.75rem;border:1px solid rgba(255,255,255,.2);padding:.6rem 1rem;border-radius:999px}
 .input{width:100%;margin-top:.35rem;background:#0b122e;border:1px solid rgba(255,255,255,.15);border-radius:.75rem;padding:.7rem;color:white}
 .grad{background:linear-gradient(90deg,#c084fc,#60a5fa);-webkit-background-clip:text;color:transparent}
+
+button:disabled{opacity:.5}img,video{max-width:100%}@media(max-width:640px){.wrap{padding:1.25rem .9rem 4rem}.card{padding:1rem}}
