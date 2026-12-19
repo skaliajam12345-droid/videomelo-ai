@@ -36,3 +36,6 @@ Remaining owner config: run migration 003, AdSense approval + publisher/slot IDs
 
 ## Admin functionality + mobile fix (migration 004)
 Run `supabase/migrations/004_admin_functionality_mobile.sql` after 003. Affiliate edit/delete/enable with https URL validation (UI + DB check constraints), sponsored edit/delete/approve/pause/reject/remove with start/end dates, admin credit transaction + daily-reward history with type filters, idempotent admin credit adjustment (duplicate clicks/retries apply once), revenue CSV export scoped to the selected 7/30/90-day range, responsive hamburger mobile navigation (no horizontal overflow), 16px inputs. Existing data/features preserved; no fake revenue/users/transactions.
+
+## Migration 005 (admin users fix)
+Run `supabase/migrations/005_admin_users_fix.sql` after 001-004: backfills missing profiles/wallets, adds `admin_list_users` RPC (search/pagination), requires a note for credit adjustments, labels manual revenue (`entry_type='manual'`).
