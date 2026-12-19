@@ -3,6 +3,8 @@ import {useCallback,useEffect,useState} from "react";
 import Link from "next/link";
 import {getSupabase,ADMIN_EMAIL} from "@/lib/supabase/client";
 import AdSlot from "./AdSlot";
+import AdminMonetization from "./AdminMonetization";
+import {ReferralCard,CreditStore,money} from "./monetization";
 
 type Kind="dashboard"|"wallet"|"videos"|"admin"|"settings";
 const fmt=(d?:string)=>d?new Date(d).toLocaleString():"";
@@ -12,7 +14,7 @@ export default function UserData({kind}:{kind:Kind}){
  [balance,setBalance]=useState<number|null>(null),[email,setEmail]=useState(""),[nextAt,setNextAt]=useState<string|null>(null),
  [claiming,setClaiming]=useState(false),[stats,setStats]=useState<any>(null),[users,setUsers]=useState<any[]>([]),
  [wallets,setWallets]=useState<Record<string,number>>({}),[search,setSearch]=useState(""),[amounts,setAmounts]=useState<Record<string,string>>({}),
- [password,setPassword]=useState("");
+ [password,setPassword]=useState(""),[payments,setPayments]=useState<any[]>([]),[membership,setMembership]=useState<any>(null);
 
  const load=useCallback(async()=>{
   const s=getSupabase(); if(!s){setMsg("Connect Supabase env vars to load live data.");return;}
@@ -22,10 +24,10 @@ export default function UserData({kind}:{kind:Kind}){
   if(kind!=="admin"){
    const [{data:w},{data:p},{data:t},{data:v}]=await Promise.all([
     s.from("credit_wallets").select("balance").eq("user_id",user.id).maybeSingle(),
-    s.from("profiles").select("last_daily_reward_at,is_blocked").eq("id",user.id).maybeSingle(),
+    s.from("profiles").select("last_daily_reward_at,is_blocked,membership_plan,membership_expires_at").eq("id",user.id).maybeSingle(),
     s.from("credit_transactions").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(50),
     s.from("video_generations").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(50)]);
-   setBalance(w?.balance??0); setTx(t||[]); setRows(v||[]);
+   setBalance(w?.balance??0); setTx(t||[]); setRows(v||[]); setMembership(p); s.from("payment_transactions").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(50).then(({data})=>setPayments(data||[]),()=>{});
    if(p?.is_blocked) setMsg("Your account is suspended. Contact the owner.");
    else if(p?.last_daily_reward_at){const n=new Date(new Date(p.last_daily_reward_at).getTime()+864e5); setNextAt(n>new Date()?n.toISOString():null);}
    else setNextAt(null);
@@ -102,7 +104,7 @@ export default function UserData({kind}:{kind:Kind}){
   {stats?.daily_activity&&<div className="card mt-4"><b>Daily user activity (7 days)</b>
    <div className="grid gap-1 mt-3 text-sm">{stats.daily_activity.map((d:any)=>
     <div key={d.day} className="flex justify-between gap-3"><span className="muted">{d.day}</span><span>{d.signups} signups · {d.videos} videos</span></div>)}</div></div>}
-  <div className="card mt-4"><b>Monetization</b><p className="muted text-sm mt-1">Ads via NEXT_PUBLIC_ADS_ENABLED + AdSense IDs (Vercel env), only after AdSense approval. No ads in Studio, never encourage ad clicks. Revenue: record AdSense figures in the ad_revenue table.</p></div>
+  <AdminMonetization/>
   <label className="block mt-6">Search users<input className="input" value={search} onChange={e=>setSearch(e.target.value)} placeholder="email…"/></label>
   <div className="grid gap-3 mt-4">{filtered.map(u=><div className="card text-sm" key={u.id}>
    <b className="break-all">{u.email}</b> <span className="muted">· {u.role}{u.is_blocked?" · SUSPENDED":""} · {wallets[u.id]??0} credits · joined {fmt(u.created_at)}</span>
@@ -134,6 +136,11 @@ export default function UserData({kind}:{kind:Kind}){
    <b className={t.amount>=0?"text-emerald-300":"text-rose-300"}>{t.amount>=0?"+":""}{t.amount}</b></div>)}
   {tx.length===0&&!msg&&<p className="muted">No transactions yet.</p>}</div></>}
 
- {kind!=="admin"&&<div className="mt-8"><AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_CONTENT}/></div>}
+ {(kind==="dashboard"||kind==="wallet")&&<><div className="card mt-6"><b>Membership:</b> <span className="capitalize">{membership?.membership_plan||"free"}</span>{membership?.membership_expires_at&&<span className="muted"> · until {fmt(membership.membership_expires_at)}</span>} <a className="underline ml-2" href="/pricing">Plans</a></div><ReferralCard/>
+  <h2 className="h2">Payment &amp; Purchase History</h2>
+  <div className="grid gap-3">{payments.map(p=><div className="card text-sm flex justify-between gap-3" key={p.id}><span><b>{p.kind||"payment"}</b><span className="muted block">{p.status} · {p.provider||""} · {fmt(p.created_at)}</span></span><b>{money(Math.round((p.amount||0)*100),p.currency||"USD")}</b></div>)}
+  {payments.length===0&&<p className="muted">No payments yet. Checkout activates after a payment provider is configured.</p>}</div></>}
+  {kind==="wallet"&&<><h2 className="h2">Buy Credits</h2><CreditStore/></>}
+  {kind!=="admin"&&<div className="mt-8"><AdSlot placement={kind==="dashboard"?"dashboard":"content"} slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_CONTENT}/></div>}
  </main>;
 }

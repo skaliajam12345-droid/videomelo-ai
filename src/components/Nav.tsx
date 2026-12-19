@@ -1,5 +1,5 @@
 "use client"; import Link from "next/link"; import {useEffect,useState} from "react"; import {getSupabase,ADMIN_EMAIL} from "@/lib/supabase/client";
-const links=[["Home","/"],["Studio","/studio"],["Pricing","/pricing"],["Dashboard","/dashboard"],["My Videos","/my-videos"],["Wallet","/wallet"]];
+const links=[["Home","/"],["Studio","/studio"],["Pricing","/pricing"],["Dashboard","/dashboard"],["My Videos","/my-videos"],["Wallet","/wallet"],["Store","/store"],["Affiliate","/affiliate"]];
 export default function Nav(){const [email,setEmail]=useState<string|null>(null);
  useEffect(()=>{const s=getSupabase(); if(!s)return; s.auth.getUser().then(({data})=>setEmail(data.user?.email??null));
   const {data}=s.auth.onAuthStateChange((_e,session)=>setEmail(session?.user?.email??null)); return ()=>data.subscription.unsubscribe();},[]);
