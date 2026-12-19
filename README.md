@@ -16,3 +16,6 @@ User whose email equals `NEXT_PUBLIC_ADMIN_EMAIL` (default skaliajam12345@gmail.
 Ads off by default. After AdSense approval set `NEXT_PUBLIC_ADS_ENABLED=true` + client/slot IDs. No ads in Studio, no click encouragement. Premium (coming soon, $2.99/mo) planned ad-free.
 ## License
 MIT
+
+## Update (migration 002)
+Run `supabase/migrations/002_credits_daily_admin.sql` after 001: 50 signup credits (existing 10-credit users topped up +40 once), daily +10 reward once/24h (`claim_daily_reward` RPC), admin stats/search/credit adjust/suspend RPCs, Privacy/Terms/Contact/Settings pages, studio progress indicator. Demo Mode unchanged: no fake videos, 0 credits charged, no ads in Studio.
