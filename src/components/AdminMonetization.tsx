@@ -17,22 +17,24 @@ export default function AdminMonetization(){
  [newAff,setNewAff]=useState({name:"",description:"",logo_url:"",category:"",tracking_url:""}),
  [newSpon,setNewSpon]=useState({sponsor_name:"",title:"",description:"",destination_url:"",image_url:"",logo_url:"",starts_at:"",ends_at:""}),
  [editAff,setEditAff]=useState<any>(null),[editSpon,setEditSpon]=useState<any>(null),
+ [editPack,setEditPack]=useState<any>(null),[ledger,setLedger]=useState<any[]>([]),
  [entry,setEntry]=useState({source:"adsense",status:"estimated",amount:0,note:""});
 
  const load=useCallback(async()=>{
   const s=getSupabase(); if(!s)return;
   const from=new Date(Date.now()-range*864e5).toISOString();
-  const [r,pl,pk,af,sp,st,lg]=await Promise.all([
+  const [r,pl,pk,af,sp,st,lg,led]=await Promise.all([
    s.rpc("admin_revenue_stats",{p_from:from,p_to:new Date().toISOString()}),
    s.from("membership_plans").select("*").order("sort"),
    s.from("credit_packages").select("*").order("sort"),
    s.from("affiliate_products").select("*").order("created_at",{ascending:false}),
    s.from("sponsored_campaigns").select("*").order("created_at",{ascending:false}),
    s.from("monetization_settings").select("config").eq("id",1).maybeSingle(),
-   s.from("legal_pages").select("*").order("slug")]);
+   s.from("legal_pages").select("*").order("slug"),
+   s.from("revenue_ledger").select("*").order("occurred_at",{ascending:false}).limit(30)]);
   if(r.error) setMsg("Run migration 003_ultimate_monetization.sql in Supabase SQL Editor to enable monetization admin.");
   setRev(r.data); setPlans(pl.data||[]); setPacks(pk.data||[]); setAff(af.data||[]);
-  setSpon(sp.data||[]); setCfg(st.data?.config||null); setLegal(lg.data||[]);
+  setSpon(sp.data||[]); setCfg(st.data?.config||null); setLegal(lg.data||[]); setLedger(led.data||[]);
  },[range]);
  useEffect(()=>{load();},[load]);
 
@@ -101,9 +103,20 @@ export default function AdminMonetization(){
     onChange={e=>setEntry({...entry,amount:parseFloat(e.target.value)||0})}/>
    <input className="input !mt-0" placeholder="Note" value={entry.note}
     onChange={e=>setEntry({...entry,note:e.target.value})}/></div>
-  <button className="btn mt-3 min-h-11" onClick={()=>run(()=>s().from("revenue_ledger").insert({
-   source:entry.source,status:entry.source==="adsense"?"estimated":entry.status,
-   amount_cents:Math.round(entry.amount*100),note:entry.note}),"Revenue recorded.")}>Record</button></div>
+  <button className="btn mt-3 min-h-11" onClick={()=>{
+   if(!(entry.amount>0)){setMsg("Enter an amount greater than 0.");return;}
+   if(entry.status==="verified"&&!entry.note.trim()){setMsg("Verified manual revenue needs a note saying how it was confirmed.");return;}
+   run(()=>s().from("revenue_ledger").insert({
+   source:entry.source,status:entry.source==="adsense"?"estimated":entry.status,entry_type:"manual",
+   amount_cents:Math.round(entry.amount*100),note:entry.note.trim()}),
+   "Manual revenue recorded (labelled MANUAL).");}}>Record manual entry</button>
+  <p className="muted text-sm mt-2">Manual entries are labelled MANUAL below. Only mark “Verified” for money actually received/confirmed — unverified amounts never count as income.</p>
+  <div className="grid gap-2 mt-3">{ledger.map(r=><div key={r.id} className="flex flex-wrap gap-2 justify-between text-sm border-t border-white/10 pt-2">
+   <span><b>{r.source}</b> · {r.status} {r.entry_type==="manual"
+     ?<span className="text-amber-300 font-bold">MANUAL</span>:<span className="muted">system</span>}
+    <span className="muted block">{r.note||""} · {new Date(r.occurred_at).toLocaleString()}</span></span>
+   <b>{money(r.amount_cents,r.currency)}</b></div>)}
+  {ledger.length===0&&<p className="muted text-sm">No revenue entries yet.</p>}</div></div>
 
  {cfg&&<div className="card mt-6"><b>AdSense &amp; settings</b>
   <p className="muted text-sm">Enable only after Google approves the site. Publisher ID format: ca-pub-XXXXXXXXXXXXXXXX. Ads never load in Studio.</p>
@@ -123,7 +136,9 @@ export default function AdminMonetization(){
 
  <h3 className="h2">Membership plans (Free / Basic / Pro)</h3>
  <div className="grid gap-3">{plans.map(p=><div className="card text-sm" key={p.slug}>
-  <b>{p.name}</b> <span className="muted">({p.slug})</span>
+  <label className="text-sm">Plan name<input className="input" value={p.name}
+   onChange={e=>setPlans(plans.map(x=>x.slug===p.slug?{...x,name:e.target.value}:x))}/></label>
+  <span className="muted text-xs">({p.slug})</span>
   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
    <label>Price $<input type="number" step="0.01" className="input" value={p.price_cents/100}
     onChange={e=>setPlans(plans.map(x=>x.slug===p.slug?{...x,price_cents:Math.round((parseFloat(e.target.value)||0)*100)}:x))}/></label>
@@ -133,25 +148,55 @@ export default function AdminMonetization(){
     onChange={e=>setPlans(plans.map(x=>x.slug===p.slug?{...x,duration_days:parseInt(e.target.value)||30}:x))}/></label>
    <label className="flex gap-2 items-end pb-2"><input type="checkbox" checked={p.enabled}
     onChange={e=>setPlans(plans.map(x=>x.slug===p.slug?{...x,enabled:e.target.checked}:x))}/>Enabled</label></div>
-  <button className="btn mt-2 min-h-11" onClick={()=>run(()=>s().from("membership_plans")
-   .update({price_cents:p.price_cents,credits_per_month:p.credits_per_month,duration_days:p.duration_days,enabled:p.enabled})
-   .eq("slug",p.slug),`${p.name} saved.`)}>Save {p.name}</button></div>)}</div>
+  <label className="block text-sm mt-2">Features (one per line)
+   <textarea className="input" rows={3} value={(Array.isArray(p.features)?p.features:[]).join("\n")}
+    onChange={e=>setPlans(plans.map(x=>x.slug===p.slug?{...x,features:e.target.value.split("\n")}:x))}/></label>
+  <button className="btn mt-2 min-h-11" onClick={()=>{
+   if(!p.name.trim()){setMsg("Plan name is required.");return;}
+   if(p.price_cents<0||p.credits_per_month<0||p.duration_days<=0){setMsg("Plan price/credits must be ≥ 0 and days > 0.");return;}
+   run(()=>s().from("membership_plans")
+   .update({name:p.name.trim(),price_cents:p.price_cents,credits_per_month:p.credits_per_month,
+    duration_days:p.duration_days,enabled:p.enabled,
+    features:(Array.isArray(p.features)?p.features:[]).map((f:string)=>f.trim()).filter(Boolean)})
+   .eq("slug",p.slug),`${p.name} saved. Paid plans activate only after verified payment.`);}}>Save {p.name}</button></div>)}</div>
 
  <h3 className="h2">Credit packages</h3>
  <div className="grid gap-3">{packs.map(p=><div className="card text-sm flex flex-wrap gap-3 items-center" key={p.id}>
   <b>{p.name}</b><span className="muted">{p.credits}+{p.bonus_credits} credits · {money(p.price_cents,p.currency)} · {p.enabled?"enabled":"disabled"}</span>
+  <button className="btn-ghost min-h-11" onClick={()=>setEditPack(editPack?.id===p.id?null:
+   {...p,price:p.price_cents/100})}>{editPack?.id===p.id?"Close":"Edit"}</button>
   <button className="btn-ghost min-h-11" onClick={()=>run(()=>s().from("credit_packages")
    .update({enabled:!p.enabled}).eq("id",p.id),"Package updated.")}>{p.enabled?"Disable":"Enable"}</button>
-  <button className="btn-ghost min-h-11" onClick={()=>run(()=>s().from("credit_packages").delete().eq("id",p.id),"Package deleted.")}>Delete</button>
+  <button className="btn-ghost min-h-11" onClick={()=>{if(confirm(`Delete package "${p.name}"?`))
+   run(()=>s().from("credit_packages").delete().eq("id",p.id),"Package deleted.");}}>Delete</button>
+  {editPack?.id===p.id&&<div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full mt-2">
+   <label className="text-xs muted">Name<input className="input" value={editPack.name}
+    onChange={e=>setEditPack({...editPack,name:e.target.value})}/></label>
+   <label className="text-xs muted">Credits<input type="number" className="input" value={editPack.credits}
+    onChange={e=>setEditPack({...editPack,credits:parseInt(e.target.value)||0})}/></label>
+   <label className="text-xs muted">Bonus<input type="number" className="input" value={editPack.bonus_credits}
+    onChange={e=>setEditPack({...editPack,bonus_credits:parseInt(e.target.value)||0})}/></label>
+   <label className="text-xs muted">Price $<input type="number" step="0.01" className="input" value={editPack.price}
+    onChange={e=>setEditPack({...editPack,price:parseFloat(e.target.value)||0})}/></label>
+   <button className="btn min-h-11" onClick={()=>{
+    if(!editPack.name.trim()||editPack.credits<=0||editPack.bonus_credits<0||!(editPack.price>0)){
+     setMsg("Package needs a name, credits > 0, bonus ≥ 0 and price > $0.");return;}
+    run(()=>s().from("credit_packages").update({name:editPack.name.trim(),credits:editPack.credits,
+     bonus_credits:editPack.bonus_credits,price_cents:Math.round(editPack.price*100)})
+     .eq("id",p.id),"Package saved.").then(()=>setEditPack(null));}}>Save package</button>
+  </div>}
  </div>)}
  <div className="card grid sm:grid-cols-5 gap-2">
   <input className="input !mt-0" placeholder="Name" value={newPack.name} onChange={e=>setNewPack({...newPack,name:e.target.value})}/>
   <input type="number" className="input !mt-0" placeholder="Credits" value={newPack.credits} onChange={e=>setNewPack({...newPack,credits:parseInt(e.target.value)||0})}/>
   <input type="number" className="input !mt-0" placeholder="Bonus" value={newPack.bonus_credits} onChange={e=>setNewPack({...newPack,bonus_credits:parseInt(e.target.value)||0})}/>
   <input type="number" step="0.01" className="input !mt-0" placeholder="Price $" value={newPack.price} onChange={e=>setNewPack({...newPack,price:parseFloat(e.target.value)||0})}/>
-  <button className="btn min-h-11" onClick={()=>run(()=>s().from("credit_packages").insert({
-   name:newPack.name,credits:newPack.credits,bonus_credits:newPack.bonus_credits,
-   price_cents:Math.round(newPack.price*100)}),"Package added.")}>Add package</button></div></div>
+  <button className="btn min-h-11" onClick={()=>{
+   if(!newPack.name.trim()||newPack.credits<=0||newPack.bonus_credits<0||!(newPack.price>0)){
+    setMsg("Package needs a name, credits > 0, bonus ≥ 0 and price > $0.");return;}
+   run(()=>s().from("credit_packages").insert({
+   name:newPack.name.trim(),credits:newPack.credits,bonus_credits:newPack.bonus_credits,
+   price_cents:Math.round(newPack.price*100)}),"Package added.");}}>Add package</button></div></div>
 
  <h3 className="h2">Affiliate marketplace</h3>
  <div className="grid gap-3">{aff.map(p=><div className="card text-sm" key={p.id}>
