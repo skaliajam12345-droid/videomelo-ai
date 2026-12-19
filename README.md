@@ -19,3 +19,16 @@ MIT
 
 ## Update (migration 002)
 Run `supabase/migrations/002_credits_daily_admin.sql` after 001: 50 signup credits (existing 10-credit users topped up +40 once), daily +10 reward once/24h (`claim_daily_reward` RPC), admin stats/search/credit adjust/suspend RPCs, Privacy/Terms/Contact/Settings pages, studio progress indicator. Demo Mode unchanged: no fake videos, 0 credits charged, no ads in Studio.
+
+## Ultimate monetization (migration 003)
+Run `supabase/migrations/003_ultimate_monetization.sql` after 002. Adds, preserving all data:
+- **AdSense**: admin-configured publisher ID + per-placement toggles (Admin → Monetization), cookie-consent gate, Pro ad-free, no ads in Studio, no click encouragement. Ads load only after approval + valid config.
+- **Membership**: Free / Basic ($2.99) / Pro ($6.99), admin-editable price/credits/duration (`membership_plans`).
+- **Credit store**: admin-managed packages (`/store`); credits added only after verified payment.
+- **Affiliate marketplace** (`/affiliate`): admin products, disclosure, click tracking (no IP/fingerprint).
+- **Sponsored ads**: admin campaigns (pending→approved/paused/rejected/removed), labelled Sponsored, impression/click counts.
+- **Referrals** (`/referrals`, `?ref=CODE`): reward both sides after referred email verification, once only, admin-configurable amount.
+- **Revenue analytics**: verified vs AdSense-estimated kept separate, 7/30/90-day, CSV export. No fake revenue.
+- **Legal pages**: Privacy, Terms, Refund, Cookie, Affiliate Disclosure, About, Contact — editable in Admin (`legal_pages`).
+- **Payments placeholder (secure)**: `POST /api/payments/checkout` validates item/price server-side and returns honest 503 until `PAYMENT_PROVIDER`+`PAYMENT_SECRET_KEY` (Vercel env, server-only) and a tested adapter exist — nothing is charged. `POST /api/payments/webhook` verifies HMAC-SHA256 (`x-videomelo-signature`, `PAYMENT_WEBHOOK_SECRET`) and calls service-role-only `process_verified_payment` (idempotent; handles paid/failed/refunded, membership + credits + verified revenue). Frontend success is never trusted.
+Remaining owner config: run migration 003, AdSense approval + publisher/slot IDs, payment provider account + adapter + webhook secret + `SUPABASE_SERVICE_ROLE_KEY` in Vercel, affiliate/sponsor content.
