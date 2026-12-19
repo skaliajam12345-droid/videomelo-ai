@@ -74,8 +74,10 @@ export function AffiliateMarketplace(){
   s.from("affiliate_products").select("*").eq("enabled",true).order("created_at",{ascending:false})
    .then(({data})=>{setItems(data||[]);setLoaded(true);});},[]);
  async function open(p:any){
+  let url=""; try{const u=new URL(p.tracking_url); if(u.protocol==="https:")url=u.href;}catch{}
+  if(!url)return;
   const s=getSupabase(); try{await s?.rpc("track_affiliate_click",{product:p.id});}catch{}
-  window.open(p.tracking_url,"_blank","noopener,noreferrer");
+  window.open(url,"_blank","noopener,noreferrer");
  }
  return <><p className="muted text-sm">Affiliate disclosure: links below may earn VideoMelo AI a commission at no extra cost to you. <Link className="underline" href="/affiliate-disclosure">Read disclosure</Link></p>
   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">{items.map(p=>

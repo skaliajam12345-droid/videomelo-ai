@@ -4,6 +4,10 @@ import {getSupabase} from "@/lib/supabase/client";
 import {money} from "./monetization";
 
 const PLACEMENTS=["home","pricing","dashboard","content","store","affiliate"];
+const isHttps=(u:string)=>{try{const x=new URL(u);return x.protocol==="https:"&&!!x.hostname;}catch{return false;}};
+const optHttps=(u:string)=>!u||isHttps(u);
+const toLocal=(d?:string|null)=>d?new Date(new Date(d).getTime()-new Date(d).getTimezoneOffset()*6e4).toISOString().slice(0,16):"";
+const fromLocal=(d:string)=>d?new Date(d).toISOString():null;
 export default function AdminMonetization(){
  const [msg,setMsg]=useState(""),[rev,setRev]=useState<any>(null),[range,setRange]=useState(30),
  [plans,setPlans]=useState<any[]>([]),[packs,setPacks]=useState<any[]>([]),
@@ -11,7 +15,8 @@ export default function AdminMonetization(){
  [cfg,setCfg]=useState<any>(null),[legal,setLegal]=useState<any[]>([]),[legalSlug,setLegalSlug]=useState("privacy"),
  [newPack,setNewPack]=useState({name:"",credits:100,bonus_credits:0,price:1.99}),
  [newAff,setNewAff]=useState({name:"",description:"",logo_url:"",category:"",tracking_url:""}),
- [newSpon,setNewSpon]=useState({sponsor_name:"",title:"",description:"",destination_url:"",image_url:"",logo_url:""}),
+ [newSpon,setNewSpon]=useState({sponsor_name:"",title:"",description:"",destination_url:"",image_url:"",logo_url:"",starts_at:"",ends_at:""}),
+ [editAff,setEditAff]=useState<any>(null),[editSpon,setEditSpon]=useState<any>(null),
  [entry,setEntry]=useState({source:"adsense",status:"estimated",amount:0,note:""});
 
  const load=useCallback(async()=>{
@@ -36,13 +41,29 @@ export default function AdminMonetization(){
  }
  const s=()=>getSupabase()!;
  async function exportCsv(){
-  const {data}=await s().from("revenue_ledger").select("*").order("occurred_at",{ascending:false}).limit(1000);
+  const from=new Date(Date.now()-range*864e5).toISOString();
+  const {data,error}=await s().from("revenue_ledger").select("*")
+   .gte("occurred_at",from).order("occurred_at",{ascending:false}).limit(5000);
+  if(error){setMsg(error.message);return;}
   const rows=[["occurred_at","source","status","amount_cents","currency","reference","note"],
    ...(data||[]).map((r:any)=>[r.occurred_at,r.source,r.status,r.amount_cents,r.currency,r.reference||"",r.note||""])];
   const csv=rows.map(r=>r.map((c:any)=>`"${String(c).replaceAll('"','""')}"`).join(",")).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
-  a.download="videomelo-revenue.csv";a.click();
+  a.download=`videomelo-revenue-${range}d.csv`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  setMsg(`Exported ${(data||[]).length} revenue rows (${range} days).`);
  }
+ function validAff(a:any){
+  if(!a.name?.trim()){setMsg("Affiliate name is required.");return false;}
+  if(!isHttps(a.tracking_url||"")){setMsg("Affiliate tracking URL must be a valid https:// URL.");return false;}
+  if(!optHttps(a.logo_url||"")){setMsg("Affiliate logo URL must be https:// or empty.");return false;}
+  return true;}
+ function validSpon(c:any){
+  if(!c.sponsor_name?.trim()||!c.title?.trim()){setMsg("Sponsor name and title are required.");return false;}
+  if(!isHttps(c.destination_url||"")){setMsg("Campaign destination URL must be a valid https:// URL.");return false;}
+  if(!optHttps(c.image_url||"")||!optHttps(c.logo_url||"")){setMsg("Campaign image/logo URL must be https:// or empty.");return false;}
+  if(c.starts_at&&c.ends_at&&new Date(c.ends_at)<new Date(c.starts_at)){setMsg("Campaign end date must be after start date.");return false;}
+  return true;}
  const legalPage=legal.find(l=>l.slug===legalSlug);
 
  return <section className="mt-10"><h2 className="h2">💰 Monetization Control Center</h2>
@@ -133,31 +154,82 @@ export default function AdminMonetization(){
    price_cents:Math.round(newPack.price*100)}),"Package added.")}>Add package</button></div></div>
 
  <h3 className="h2">Affiliate marketplace</h3>
- <div className="grid gap-3">{aff.map(p=><div className="card text-sm flex flex-wrap gap-3 items-center" key={p.id}>
-  <b>{p.name}</b><span className="muted">{p.category} · {p.clicks} clicks · {p.enabled?"enabled":"disabled"}</span>
+ <div className="grid gap-3">{aff.map(p=><div className="card text-sm" key={p.id}>
+  <div className="flex flex-wrap gap-3 items-center"><b>{p.name}</b>
+  <span className="muted">{p.category} · {p.clicks} clicks · {p.enabled?"enabled":"disabled"}</span>
+  <span className="muted break-all">{p.tracking_url}</span></div>
+  <div className="flex gap-2 flex-wrap mt-3">
+  <button className="btn-ghost min-h-11" onClick={()=>setEditAff(editAff?.id===p.id?null:{...p})}>{editAff?.id===p.id?"Close":"Edit"}</button>
   <button className="btn-ghost min-h-11" onClick={()=>run(()=>s().from("affiliate_products")
    .update({enabled:!p.enabled}).eq("id",p.id),"Affiliate updated.")}>{p.enabled?"Disable":"Enable"}</button>
-  <button className="btn-ghost min-h-11" onClick={()=>run(()=>s().from("affiliate_products").delete().eq("id",p.id),"Affiliate deleted.")}>Delete</button>
+  <button className="btn-ghost min-h-11" onClick={()=>{if(confirm(`Delete affiliate "${p.name}"?`))
+   run(()=>s().from("affiliate_products").delete().eq("id",p.id),"Affiliate deleted.");}}>Delete</button></div>
+  {editAff?.id===p.id&&<div className="grid sm:grid-cols-2 gap-2 mt-3">
+   {(["name","category","tracking_url","logo_url","description"] as const).map(k=>
+    <label key={k} className="text-xs muted">{k.replace("_"," ")}
+    <input className="input" value={editAff[k]||""} onChange={e=>setEditAff({...editAff,[k]:e.target.value})}/></label>)}
+   <button className="btn min-h-11" onClick={()=>{if(!validAff(editAff))return;
+    run(()=>s().from("affiliate_products").update({name:editAff.name.trim(),category:editAff.category,
+     tracking_url:editAff.tracking_url.trim(),logo_url:editAff.logo_url||null,
+     description:editAff.description,updated_at:new Date().toISOString()}).eq("id",p.id),
+     "Affiliate saved.").then(()=>setEditAff(null));}}>Save affiliate</button>
+  </div>}
  </div>)}
  <div className="card grid sm:grid-cols-2 gap-2">
   {(["name","category","tracking_url","logo_url","description"] as const).map(k=>
    <input key={k} className="input !mt-0" placeholder={k.replace("_"," ")} value={(newAff as any)[k]}
     onChange={e=>setNewAff({...newAff,[k]:e.target.value})}/>)}
-  <button className="btn min-h-11" onClick={()=>run(()=>s().from("affiliate_products").insert(newAff),"Affiliate added.")}>Add affiliate product</button>
+  <button className="btn min-h-11" onClick={()=>{if(!validAff(newAff))return;
+   run(()=>s().from("affiliate_products").insert({...newAff,name:newAff.name.trim(),
+    tracking_url:newAff.tracking_url.trim(),logo_url:newAff.logo_url||null}),"Affiliate added.");}}>Add affiliate product</button>
  </div></div>
 
  <h3 className="h2">Sponsored campaigns</h3>
  <div className="grid gap-3">{spon.map(c=><div className="card text-sm" key={c.id}>
   <b>{c.title}</b> <span className="muted">· {c.sponsor_name} · {c.status} · {c.impressions} impressions · {c.clicks} clicks</span>
-  <div className="flex gap-2 flex-wrap mt-2">{["approved","paused","rejected","removed"].map(st=>
+  <p className="muted mt-1">{c.starts_at?`From ${new Date(c.starts_at).toLocaleString()}`:"No start date"}
+   {c.ends_at?` · until ${new Date(c.ends_at).toLocaleString()}`:" · no end date"}</p>
+  <p className="muted break-all">{c.destination_url}</p>
+  <div className="flex gap-2 flex-wrap mt-2">
+   <button className="btn-ghost min-h-11" onClick={()=>setEditSpon(editSpon?.id===c.id?null:
+    {...c,starts_at:toLocal(c.starts_at),ends_at:toLocal(c.ends_at)})}>{editSpon?.id===c.id?"Close":"Edit"}</button>
+   {["approved","paused","rejected","removed"].map(st=>
    <button key={st} className="btn-ghost min-h-11" onClick={()=>run(()=>s().from("sponsored_campaigns")
-    .update({status:st}).eq("id",c.id),`Campaign ${st}.`)}>{st}</button>)}</div></div>)}
+    .update({status:st}).eq("id",c.id),`Campaign ${st}.`)}>{st}</button>)}
+   <button className="btn-ghost min-h-11" onClick={()=>{if(confirm(`Delete campaign "${c.title}"?`))
+    run(()=>s().from("sponsored_campaigns").delete().eq("id",c.id),"Campaign deleted.");}}>Delete</button></div>
+  {editSpon?.id===c.id&&<div className="grid sm:grid-cols-2 gap-2 mt-3">
+   {(["sponsor_name","title","destination_url","image_url","logo_url","description"] as const).map(k=>
+    <label key={k} className="text-xs muted">{k.replace("_"," ")}
+    <input className="input" value={editSpon[k]||""} onChange={e=>setEditSpon({...editSpon,[k]:e.target.value})}/></label>)}
+   <label className="text-xs muted">starts at<input type="datetime-local" className="input" value={editSpon.starts_at||""}
+    onChange={e=>setEditSpon({...editSpon,starts_at:e.target.value})}/></label>
+   <label className="text-xs muted">ends at<input type="datetime-local" className="input" value={editSpon.ends_at||""}
+    onChange={e=>setEditSpon({...editSpon,ends_at:e.target.value})}/></label>
+   <button className="btn min-h-11" onClick={()=>{if(!validSpon(editSpon))return;
+    run(()=>s().from("sponsored_campaigns").update({sponsor_name:editSpon.sponsor_name.trim(),
+     title:editSpon.title.trim(),destination_url:editSpon.destination_url.trim(),
+     image_url:editSpon.image_url||null,logo_url:editSpon.logo_url||null,
+     description:editSpon.description,starts_at:fromLocal(editSpon.starts_at||""),
+     ends_at:fromLocal(editSpon.ends_at||""),updated_at:new Date().toISOString()}).eq("id",c.id),
+     "Campaign saved.").then(()=>setEditSpon(null));}}>Save campaign</button>
+  </div>}
+ </div>)}
  <div className="card grid sm:grid-cols-2 gap-2">
   {(["sponsor_name","title","destination_url","image_url","logo_url","description"] as const).map(k=>
    <input key={k} className="input !mt-0" placeholder={k.replace("_"," ")} value={(newSpon as any)[k]}
     onChange={e=>setNewSpon({...newSpon,[k]:e.target.value})}/>)}
-  <button className="btn min-h-11" onClick={()=>run(()=>s().from("sponsored_campaigns")
-   .insert({...newSpon,status:"pending"}),"Campaign added as pending — approve it to go live.")}>Add campaign</button>
+  <label className="text-xs muted">starts at<input type="datetime-local" className="input" value={newSpon.starts_at}
+   onChange={e=>setNewSpon({...newSpon,starts_at:e.target.value})}/></label>
+  <label className="text-xs muted">ends at<input type="datetime-local" className="input" value={newSpon.ends_at}
+   onChange={e=>setNewSpon({...newSpon,ends_at:e.target.value})}/></label>
+  <button className="btn min-h-11" onClick={()=>{if(!validSpon(newSpon))return;
+   run(()=>s().from("sponsored_campaigns").insert({...newSpon,
+    sponsor_name:newSpon.sponsor_name.trim(),title:newSpon.title.trim(),
+    destination_url:newSpon.destination_url.trim(),image_url:newSpon.image_url||null,
+    logo_url:newSpon.logo_url||null,starts_at:fromLocal(newSpon.starts_at),
+    ends_at:fromLocal(newSpon.ends_at),status:"pending"}),
+    "Campaign added as pending — approve it to go live.");}}>Add campaign</button>
  </div></div>
 
  <h3 className="h2">Legal pages (editable)</h3>

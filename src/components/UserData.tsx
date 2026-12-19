@@ -14,7 +14,8 @@ export default function UserData({kind}:{kind:Kind}){
  [balance,setBalance]=useState<number|null>(null),[email,setEmail]=useState(""),[nextAt,setNextAt]=useState<string|null>(null),
  [claiming,setClaiming]=useState(false),[stats,setStats]=useState<any>(null),[users,setUsers]=useState<any[]>([]),
  [wallets,setWallets]=useState<Record<string,number>>({}),[search,setSearch]=useState(""),[amounts,setAmounts]=useState<Record<string,string>>({}),
- [password,setPassword]=useState(""),[payments,setPayments]=useState<any[]>([]),[membership,setMembership]=useState<any>(null);
+ [password,setPassword]=useState(""),[payments,setPayments]=useState<any[]>([]),[membership,setMembership]=useState<any>(null),
+ [adminTx,setAdminTx]=useState<any[]>([]),[txFilter,setTxFilter]=useState("all"),[busy,setBusy]=useState("");
 
  const load=useCallback(async()=>{
   const s=getSupabase(); if(!s){setMsg("Connect Supabase env vars to load live data.");return;}
@@ -35,10 +36,12 @@ export default function UserData({kind}:{kind:Kind}){
    return;
   }
   // admin
-  const [{data:st},{data:us},{data:ws}]=await Promise.all([
+  const [{data:st},{data:us},{data:ws},{data:atx}]=await Promise.all([
    s.rpc("admin_stats"),
    s.from("profiles").select("*").order("created_at",{ascending:false}).limit(500),
-   s.from("credit_wallets").select("user_id,balance")]);
+   s.from("credit_wallets").select("user_id,balance"),
+   s.from("credit_transactions").select("*").order("created_at",{ascending:false}).limit(200)]);
+  setAdminTx(atx||[]);
   setStats(st); setUsers(us||[]);
   setWallets(Object.fromEntries((ws||[]).map((w:any)=>[w.user_id,w.balance])));
   setMsg(st?"":"Run supabase/migrations/002_credits_daily_admin.sql in Supabase SQL Editor to enable admin stats/rewards.");
@@ -55,7 +58,13 @@ export default function UserData({kind}:{kind:Kind}){
  async function adjust(u:any,sign:number){
   const s=getSupabase(); const amt=Math.abs(parseInt(amounts[u.id]||"0",10));
   if(!s||!amt){setMsg("Enter a credit amount first.");return;}
-  const {error}=await s.rpc("admin_adjust_credits",{target:u.id,delta:sign*amt,reason:"Admin dashboard"});
+  if(busy)return; setBusy(u.id);
+  const key=crypto.randomUUID();
+  let {error}=await s.rpc("admin_adjust_credits",
+   {target:u.id,delta:sign*amt,reason:"Admin dashboard",p_idempotency_key:key});
+  if(error&&(error.message.includes("p_idempotency_key")||error.message.includes("function")))
+   ({error}=await s.rpc("admin_adjust_credits",{target:u.id,delta:sign*amt,reason:"Admin dashboard"}));
+  setBusy("");
   setMsg(error?error.message:`${sign>0?"Added":"Removed"} ${amt} credits for ${u.email}.`); if(!error)load();
  }
  async function toggleBlock(u:any){
@@ -111,11 +120,26 @@ export default function UserData({kind}:{kind:Kind}){
    <div className="flex gap-2 flex-wrap mt-3 items-center">
     <input inputMode="numeric" className="input !w-28 !mt-0" placeholder="Amount" value={amounts[u.id]||""}
      onChange={e=>setAmounts({...amounts,[u.id]:e.target.value.replace(/[^0-9]/g,"")})}/>
-    <button className="btn min-h-11" onClick={()=>adjust(u,1)}>Add credits</button>
-    <button className="btn-ghost min-h-11" onClick={()=>adjust(u,-1)}>Remove</button>
+    <button className="btn min-h-11" disabled={busy===u.id} onClick={()=>adjust(u,1)}>Add credits</button>
+    <button className="btn-ghost min-h-11" disabled={busy===u.id} onClick={()=>adjust(u,-1)}>Remove</button>
     <button className="btn-ghost min-h-11" onClick={()=>toggleBlock(u)}>{u.is_blocked?"Activate":"Suspend"}</button>
    </div></div>)}
    {filtered.length===0&&<p className="muted">No users found.</p>}</div>
+  <h2 className="h2">Credit Transaction &amp; Daily Reward History</h2>
+  <div className="flex gap-2 flex-wrap">
+   {[["all","All"],["daily_reward","Daily rewards"],["admin_adjustment","Admin adjustments"],
+     ["signup_bonus","Signup bonus"],["purchase","Purchases"]].map(([v,l])=>
+    <button key={v} className={txFilter===v?"btn min-h-11":"btn-ghost min-h-11"}
+     onClick={()=>setTxFilter(v)}>{l}</button>)}</div>
+  <div className="grid gap-3 mt-4">
+   {adminTx.filter(t=>txFilter==="all"||t.type===txFilter).map(t=>
+    <div className="card text-sm flex justify-between gap-3" key={t.id}>
+     <span><b>{t.type}</b><span className="muted block break-all">
+      {users.find(u=>u.id===t.user_id)?.email||t.user_id} · {t.note||""} · {fmt(t.created_at)}</span></span>
+     <b className={t.amount>=0?"text-emerald-300":"text-rose-300"}>{t.amount>=0?"+":""}{t.amount}</b></div>)}
+   {adminTx.filter(t=>txFilter==="all"||t.type===txFilter).length===0&&
+    <p className="muted">No transactions of this type yet.</p>}
+  </div>
  </>}
 
  {(kind==="dashboard"||kind==="videos")&&<><h2 className="h2">{kind==="dashboard"?"Recent videos":"Video History"}</h2>
