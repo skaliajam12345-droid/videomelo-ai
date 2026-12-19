@@ -1,0 +1,2 @@
+import {LegalPage} from "@/components/monetization";
+export default function Page(){return <LegalPage slug="refund" title="Refund Policy" fallback={'Paid memberships and credit packs activate only after server-verified payment. If a paid generation fails and credits were charged, those credits are refunded. Contact the owner within 14 days for billing errors. Free/reward credits are never refundable for cash.'}/>}
