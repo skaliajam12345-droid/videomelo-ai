@@ -13,7 +13,7 @@ export default function ProviderStatus(){const [s,setS]=useState<any>(null);
  return <div className="card mt-4"><b>AI Video Provider — Shotstack</b>
   <div className="grid gap-1 mt-3 text-sm">
    {row("Environment",s.environment)}
-   {row("Sandbox API key configured",s.configured?"Yes":"No — Demo Mode")}
+   {row("Sandbox API key configured",s.configured?"Yes":"No — generation off")}
    {row("Supabase service role configured",s.serviceRoleConfigured?"Yes":"No")}
    {row("Text model",s.textModel)}{row("Image model",s.imageModel)}
    {row("Max Shotstack credits / generation",s.maxProviderCreditsPerGeneration)}

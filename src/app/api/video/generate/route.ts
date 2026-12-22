@@ -5,8 +5,8 @@ import {validateInput,quote,generate,shotstackConfigured,maxProviderCredits,
 // Real generation, sandbox only. Safety order: auth -> explicit confirm ->
 // fresh free quote -> provider-credit cap -> atomic VideoMelo credit charge
 // (idempotent) -> Shotstack generate. Any failure after charging refunds via
-// fail_video_generation. No key / no service role = honest 503, demo fallback
-// stays in the UI, nothing charged, no fake video.
+// fail_video_generation. No key / no service role = honest 503,
+// nothing charged, no fake video.
 export async function POST(req:Request){
  const auth=await requireUser(req);
  if(!("user" in auth)||!auth.user)
@@ -17,8 +17,8 @@ export async function POST(req:Request){
  const {input,error}=validateInput(body);
  if(error||!input)return NextResponse.json({message:error},{status:400});
  if(!shotstackConfigured())
-  return NextResponse.json({configured:false,demo:true,
-   message:"Shotstack sandbox key not configured yet — use Demo Mode. Nothing charged."},{status:503});
+  return NextResponse.json({configured:false,
+   message:"AI generation is not connected yet. Nothing charged."},{status:503});
  const svc=getServiceSupabase();
  if(!svc)
   return NextResponse.json({message:"SUPABASE_SERVICE_ROLE_KEY not configured on the server. Nothing charged."},{status:503});

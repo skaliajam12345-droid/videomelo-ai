@@ -124,6 +124,9 @@ export default function AdminMonetization(){
    onChange={e=>setCfg({...cfg,adsense:{...cfg.adsense,enabled:e.target.checked}})}/> Ads enabled</label>
   <input className="input" placeholder="ca-pub-…" value={cfg.adsense?.publisher_id||""}
    onChange={e=>setCfg({...cfg,adsense:{...cfg.adsense,publisher_id:e.target.value.trim()}})}/>
+  <input className="input" placeholder="Ad slot ID (numbers only, from AdSense ad unit)" value={cfg.adsense?.slot_id||""}
+   onChange={e=>setCfg({...cfg,adsense:{...cfg.adsense,slot_id:e.target.value.trim()}})}/>
+  <p className="muted text-sm">Ads show only when enabled + publisher ID + slot ID are all set and the visitor accepted cookies. /ads.txt is served automatically once the publisher ID is also set as NEXT_PUBLIC_ADSENSE_CLIENT in Vercel.</p>
   <div className="flex gap-3 flex-wrap mt-3">{PLACEMENTS.map(p=>
    <label key={p} className="flex gap-1 items-center text-sm"><input type="checkbox"
     checked={cfg.adsense?.placements?.[p]!==false}

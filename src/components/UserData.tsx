@@ -105,7 +105,7 @@ export default function UserData({kind}:{kind:Kind}){
 
  {(kind==="dashboard"||kind==="wallet")&&<div className="grid sm:grid-cols-2 gap-4 mt-6">
   <div className="card"><div className="muted">My Credits</div><div className="text-5xl font-black">{balance??"—"}</div>
-   <p className="muted text-sm mt-2">50 signup credits · demo generation charges 0</p></div>
+   <p className="muted text-sm mt-2">50 signup credits · cost is quoted before every generation</p></div>
   <div className="card"><div className="muted">Daily Free Reward</div><div className="text-3xl font-black mt-1">+10 credits</div>
    {nextAt?<p className="muted text-sm mt-2">Next claim: {fmt(nextAt)}</p>:<p className="muted text-sm mt-2">Available now — once every 24 hours.</p>}
    <button className="btn mt-4 min-h-12" disabled={claiming||!!nextAt} onClick={claim}>{claiming?"Claiming…":nextAt?"Already claimed":"Claim 10 credits"}</button></div>
@@ -200,12 +200,12 @@ export default function UserData({kind}:{kind:Kind}){
    <b>{r.prompt}</b><p className="muted">{r.status} · {r.aspect_ratio} · {r.duration_seconds}s · {r.credits_charged} credits · {fmt(r.created_at)}</p>
    {r.video_url?<><video src={r.video_url} controls className="mt-3 w-full max-h-80 rounded-xl"/>
     <a className="btn mt-3" href={r.video_url} download>Download video</a></>
-   :<p className="muted mt-2">Demo project — no rendered video yet, nothing to download.</p>}
+   :<p className="muted mt-2">No rendered video for this entry yet, nothing to download.</p>}
   </div>)}{rows.length===0&&!msg&&<p className="muted">Nothing here yet. <Link className="underline" href="/studio">Open Studio</Link></p>}</div>
   <h2 className="h2">Download History</h2>
   {downloads.length?downloads.map(r=><div className="card text-sm mb-3" key={r.id}><b>{r.prompt}</b>
    <p className="muted">{fmt(r.created_at)}</p><a className="btn mt-2" href={r.video_url} download>Download again</a></div>)
-  :<p className="muted">No downloadable videos yet (Demo Mode).</p>}</>}
+  :<p className="muted">No downloadable videos yet. Create one in Studio or edit free in AI Editor.</p>}</>}
 
  {(kind==="dashboard"||kind==="wallet")&&<><h2 className="h2">Credit Transaction History</h2>
   <div className="grid gap-3">{tx.map(t=><div className="card text-sm flex justify-between gap-3" key={t.id}>

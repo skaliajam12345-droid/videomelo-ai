@@ -68,11 +68,19 @@ export function CreditStore(){
   <p className="muted text-sm mt-3">Credits are added automatically only after verified payment confirmation. Failed generation never deducts credits.</p></>;
 }
 
+const DEFAULT_AFFILIATES=[
+ {id:"elevenlabs-partner",name:"ElevenLabs",category:"AI Voice",
+  description:"Realistic AI voices in many languages, including Bengali and Hindi. We use it for our own videos.",
+  tracking_url:"https://try.elevenlabs.io/4ewjbiw1jkld",logo_url:null}];
+
 export function AffiliateMarketplace(){
- const [items,setItems]=useState<any[]>([]),[loaded,setLoaded]=useState(false);
+ const [items,setItems]=useState<any[]>(DEFAULT_AFFILIATES),[loaded,setLoaded]=useState(false);
  useEffect(()=>{const s=getSupabase(); if(!s){setLoaded(true);return;}
   s.from("affiliate_products").select("*").eq("enabled",true).order("created_at",{ascending:false})
-   .then(({data})=>{setItems(data||[]);setLoaded(true);});},[]);
+   .then(({data})=>{const db=data||[];
+    const extra=DEFAULT_AFFILIATES.filter(d=>!db.some((p:any)=>
+     String(p.name||"").toLowerCase()===d.name.toLowerCase()||p.tracking_url===d.tracking_url));
+    setItems([...db,...extra]);setLoaded(true);});},[]);
  async function open(p:any){
   let url=""; try{const u=new URL(p.tracking_url); if(u.protocol==="https:")url=u.href;}catch{}
   if(!url)return;

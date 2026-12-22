@@ -11,12 +11,12 @@ export async function POST(req:Request){
  const {input,error}=validateInput(await req.json().catch(()=>({})));
  if(error||!input)return NextResponse.json({message:error},{status:400});
  if(!shotstackConfigured())
-  return NextResponse.json({configured:false,demo:true,providerCredits:null,
+  return NextResponse.json({configured:false,providerCredits:null,
    userCreditCost:0,
-   message:"Shotstack sandbox key not configured yet — Demo Mode, 0 credits."});
+   message:"AI generation is not connected yet — nothing charged. The AI Editor is free to use."});
  try{
   const q=await quote(input);
-  return NextResponse.json({configured:true,demo:false,
+  return NextResponse.json({configured:true,
    providerCredits:q.credits,ceiling:q.ceiling,
    maxProviderCredits:maxProviderCredits(),
    withinCap:q.credits<=maxProviderCredits(),

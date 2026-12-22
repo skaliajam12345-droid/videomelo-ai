@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 import {providerStatus,requireUser,isAdminEmail} from "@/lib/shotstack";
 
-// Public shape for Studio (configured/demo only, never the key). With an
+// Public shape for Studio (configured flag only, never the key). With an
 // admin bearer token it also returns the full status for the Admin panel.
 export async function GET(req:Request){
  const s=providerStatus();
