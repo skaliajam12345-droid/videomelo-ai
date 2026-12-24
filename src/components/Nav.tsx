@@ -12,7 +12,7 @@ export default function Nav(){const [email,setEmail]=useState<string|null>(null)
    <div className="flex items-center gap-2 shrink-0">
    {email?<button className="btn-ghost hidden sm:inline-flex" onClick={async()=>{await getSupabase()?.auth.signOut();location.href="/";}}>Logout</button>
    :<><Link className="btn-ghost hidden sm:inline-flex" href="/login">Login</Link><Link className="btn" href="/signup">Start Free</Link></>}
-   <button className="btn-ghost md:hidden !px-3" aria-expanded={open} aria-label="Toggle navigation menu"
+   <button className="btn-ghost md:hidden! px-3!" aria-expanded={open} aria-label="Toggle navigation menu"
     onClick={()=>setOpen(!open)}>{open?"✕":"☰"}</button></div>
   </div>
   {open&&<nav className="md:hidden border-t border-white/10 px-4 py-2 grid text-slate-200">

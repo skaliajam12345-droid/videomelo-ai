@@ -145,7 +145,7 @@ export function CookieConsent(){
  useEffect(()=>{const r=new URLSearchParams(location.search).get("ref"); if(r)localStorage.setItem("vm-ref",r); if(!localStorage.getItem("vm-cookie-consent"))setShow(true);},[]);
  if(!show)return null;
  const choose=(v:string)=>{localStorage.setItem("vm-cookie-consent",v);setShow(false);location.reload();};
- return <div className="fixed bottom-3 left-3 right-3 sm:left-auto sm:max-w-sm z-50 card shadow-2xl" role="dialog" aria-label="Cookie consent">
+ return <div className="fixed bottom-24 left-3 right-3 sm:left-auto sm:max-w-sm z-50 card shadow-2xl" role="dialog" aria-label="Cookie consent">
   <b>Cookies</b><p className="muted text-sm mt-1">Essential cookies keep you logged in. Advertising cookies load only after AdSense approval and your consent. <Link className="underline" href="/cookie">Cookie Policy</Link></p>
   <div className="flex gap-2 mt-3">
    <button className="btn min-h-11" onClick={()=>choose("accepted")}>Accept</button>

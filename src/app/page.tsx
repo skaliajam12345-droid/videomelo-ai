@@ -93,7 +93,7 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {tools.map((t) => (
             <div className="card card-hover flex flex-col" key={t.title}>
-              <p className="text-3xl" aria-hidden>{t.icon}</p>
+              <p className="text-3xl inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 border border-white/10" aria-hidden>{t.icon}</p>
               <h3 className="font-bold text-lg mt-3">{t.title}</h3>
               <p className="muted text-sm mt-2 flex-1">{t.desc}</p>
               <Link href={t.href} className="mt-4 font-bold text-sm text-fuchsia-300 hover:text-fuchsia-200">{t.cta} →</Link>
@@ -109,7 +109,7 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           {useCases.map(([icon, title, desc]) => (
             <div className="card card-hover" key={title}>
-              <p className="text-3xl" aria-hidden>{icon}</p>
+              <p className="text-3xl inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 border border-white/10" aria-hidden>{icon}</p>
               <h3 className="font-bold mt-3">{title}</h3>
               <p className="muted text-sm mt-2">{desc}</p>
             </div>
