@@ -5,7 +5,7 @@ import { SponsoredSlot } from "@/components/monetization";
 const tools = [
   { icon: "🎬", title: "Text to Video", desc: "Describe a scene in words and generate a real AI video in Studio. You see the credit cost first — nothing is charged until you confirm.", href: "/studio", cta: "Open Studio" },
   { icon: "🖼️", title: "Image to Video", desc: "Start from an image and describe the motion you want, so your characters and style stay consistent from clip to clip.", href: "/studio", cta: "Animate an image" },
-  { icon: "✂️", title: "AI Video Editor", desc: "Trim, change speed, add big text and AI captions, then export — free, no watermark, and your file never leaves your device.", href: "/editor", cta: "Edit free" },
+  { icon: "✂️", title: "AI Video Editor", desc: "Trim, change speed, add big text and AI captions, then export — free, no watermark, and your video file is not uploaded.", href: "/editor", cta: "Edit free" },
   { icon: "🧸", title: "AI Cartoon Generator", desc: "Kids songs, rhymes, animal stories and cartoon scenes in bright, friendly styles made for young viewers.", href: "/studio", cta: "Create a cartoon" },
   { icon: "📐", title: "Every Format", desc: "Vertical 9:16 for Shorts and Reels, wide 16:9 for YouTube, square 1:1 for feeds — one idea, every platform.", href: "/studio", cta: "Pick a format" },
   { icon: "🎙️", title: "Creator Tools", desc: "Hand-picked partner tools for voiceover and more, so you can finish a full video without hunting across the internet.", href: "/affiliate", cta: "See tools" },
@@ -28,9 +28,9 @@ const steps = [
 const faqs: [string, string][] = [
   ["Is generation real?", "Yes — Studio generates real AI video (PixVerse V6). You see the credit cost first and confirm before anything is charged. The AI Editor is free and needs no credits."],
   ["How many free credits do I get?", "50 credits when you sign up, plus a 10-credit daily reward. Failed generations are refunded automatically."],
-  ["Is the AI Editor really free?", "Yes. Trim, speed, text, AI captions and export run in your browser, with no watermark and no credits. Your video file never leaves your device."],
+  ["Is the AI Editor really free?", "Yes. Trim, speed, text, AI captions and export run in your browser, with no watermark and no credits. Your video file is not uploaded — editing and export happen in your browser."],
   ["What sizes can I make?", "Vertical 9:16 for Shorts and Reels, wide 16:9 for YouTube, and square 1:1 for social feeds."],
-  ["Can I use the videos on my channel?", "Yes — creators use VideoMelo for Shorts, kids content, stories and promos. As with any AI tool, check your platform's AI-content disclosure rules when you upload."],
+  ["Can I use the videos on my channel?", "Creators use VideoMelo for Shorts, kids content, stories and promos. Usage rights depend on the generation provider's terms, so check those and your platform's AI-content disclosure rules when you upload."],
   ["What if a generation fails?", "Your credits are refunded. You are never charged for a video that did not generate."],
 ];
 
@@ -51,13 +51,13 @@ export default function Home() {
           Made for Shorts, kids songs, stories and promos — on any phone, in minutes.
         </p>
         <div className="flex gap-3 justify-center mt-8 flex-wrap relative">
-          <Link className="btn !px-7 !py-3 text-base shadow-lg shadow-violet-600/30" href="/studio">▶ Start Creating Free</Link>
-          <Link className="btn-ghost !px-6 !py-3 text-base" href="/editor">✂️ Try Free Editor</Link>
+          <Link className="btn px-7! py-3! text-base shadow-lg shadow-violet-600/30" href="/studio">▶ Start Creating Free</Link>
+          <Link className="btn-ghost px-6! py-3! text-base" href="/editor">✂️ Try Free Editor</Link>
         </div>
         <p className="text-xs text-amber-200 mt-4 relative">50 free signup credits · +10 credits every day · No card needed to start</p>
 
         {/* Example prompt preview */}
-        <div className="relative max-w-2xl mx-auto mt-10 text-left card !p-0 overflow-hidden shadow-2xl shadow-black/40">
+        <div className="relative max-w-2xl mx-auto mt-10 text-left card p-0! overflow-hidden shadow-2xl shadow-black/40">
           <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/5">
             <span className="w-3 h-3 rounded-full bg-rose-400/80" /><span className="w-3 h-3 rounded-full bg-amber-300/80" /><span className="w-3 h-3 rounded-full bg-emerald-400/80" />
             <span className="ml-2 text-xs text-slate-400 font-semibold">VideoMelo Studio</span>
@@ -77,7 +77,7 @@ export default function Home() {
         {/* Honest stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto mt-8 relative">
           {[["50", "free signup credits"], ["+10", "credits every day"], ["3", "video formats"], ["0", "watermark in Editor"]].map(([n, l]) => (
-            <div key={l} className="card !py-4">
+            <div key={l} className="card py-4!">
               <p className="text-2xl font-black grad">{n}</p>
               <p className="text-xs muted mt-1">{l}</p>
             </div>
@@ -88,7 +88,7 @@ export default function Home() {
       {/* Tools */}
       <section id="features" className="pt-6">
         <p className="text-center text-xs font-bold tracking-widest text-fuchsia-300">EVERYTHING IN ONE PLACE</p>
-        <h2 className="h2 !mt-2 text-center">Tools creators actually use</h2>
+        <h2 className="h2 mt-2! text-center">Tools creators actually use</h2>
         <p className="muted text-center max-w-xl mx-auto -mt-1 mb-6">Generate, animate and edit without jumping between five different websites.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {tools.map((t) => (
@@ -105,7 +105,7 @@ export default function Home() {
       {/* Use cases */}
       <section className="pt-10">
         <p className="text-center text-xs font-bold tracking-widest text-fuchsia-300">MADE FOR CREATORS</p>
-        <h2 className="h2 !mt-2 text-center">What will you make today?</h2>
+        <h2 className="h2 mt-2! text-center">What will you make today?</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           {useCases.map(([icon, title, desc]) => (
             <div className="card card-hover" key={title}>
@@ -120,7 +120,7 @@ export default function Home() {
       {/* How it works */}
       <section className="pt-10">
         <p className="text-center text-xs font-bold tracking-widest text-fuchsia-300">SIMPLE FROM START TO FINISH</p>
-        <h2 className="h2 !mt-2 text-center">How It Works</h2>
+        <h2 className="h2 mt-2! text-center">How It Works</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           {steps.map(([title, desc], i) => (
             <div className="card" key={title}>
@@ -133,7 +133,7 @@ export default function Home() {
         <div className="grid sm:grid-cols-3 gap-4 mt-4 text-sm">
           <div className="card">💎 <b>Quote first, always.</b> <span className="muted">You approve the exact credit cost before generation starts.</span></div>
           <div className="card">↩️ <b>Failed = refunded.</b> <span className="muted">If a generation fails, your credits come back.</span></div>
-          <div className="card">🔒 <b>Editor stays private.</b> <span className="muted">Editing happens in your browser — files are not uploaded.</span></div>
+          <div className="card">🔒 <b>Editor stays private.</b> <span className="muted">Editing happens in your browser — your video file is not uploaded.</span></div>
         </div>
       </section>
 
@@ -144,17 +144,17 @@ export default function Home() {
 
       {/* Pricing teaser */}
       <section className="pt-10">
-        <div className="card relative overflow-hidden text-center !py-10 px-6">
+        <div className="card relative overflow-hidden text-center py-10! px-6">
           <div aria-hidden className="hero-glow" />
           <p className="relative text-xs font-bold tracking-widest text-fuchsia-300">START FREE, GROW WHEN READY</p>
-          <h2 className="h2 !mt-2 relative">Your first videos are on us</h2>
+          <h2 className="h2 mt-2! relative">Your first videos are on us</h2>
           <p className="muted max-w-xl mx-auto relative">
-            Sign up for 50 free credits, collect 10 more every day, and use the AI Editor free forever.
+            Sign up for 50 free credits, collect 10 more every day, and use the AI Editor free.
             Need more? See memberships and credit packs on the pricing page.
           </p>
           <div className="flex gap-3 justify-center mt-6 flex-wrap relative">
-            <Link className="btn !px-6" href="/signup">Create free account</Link>
-            <Link className="btn-ghost !px-6" href="/pricing">See pricing</Link>
+            <Link className="btn px-6!" href="/signup">Create free account</Link>
+            <Link className="btn-ghost px-6!" href="/pricing">See pricing</Link>
           </div>
         </div>
       </section>
@@ -162,7 +162,7 @@ export default function Home() {
       {/* FAQ */}
       <section className="pt-10">
         <p className="text-center text-xs font-bold tracking-widest text-fuchsia-300">QUESTIONS</p>
-        <h2 className="h2 !mt-2 text-center">Frequently Asked Questions</h2>
+        <h2 className="h2 mt-2! text-center">Frequently Asked Questions</h2>
         <div className="grid gap-3 max-w-3xl mx-auto mt-6">
           {faqs.map(([q, a]) => (
             <details className="card group" key={q}>
@@ -177,9 +177,9 @@ export default function Home() {
 
       {/* Final CTA */}
       <section className="pt-12 text-center">
-        <h2 className="h1 !text-3xl sm:!text-4xl">Your next video starts with <span className="grad">one idea</span></h2>
+        <h2 className="h1 text-3xl! sm:text-4xl!">Your next video starts with <span className="grad">one idea</span></h2>
         <p className="muted mt-3">Type it. Generate it. Edit it free. Publish it today.</p>
-        <Link className="btn !px-8 !py-3 text-base mt-6 shadow-lg shadow-violet-600/30" href="/studio">▶ Start Creating Free</Link>
+        <Link className="btn px-8! py-3! text-base mt-6 shadow-lg shadow-violet-600/30" href="/studio">▶ Start Creating Free</Link>
       </section>
     </main>
   );
