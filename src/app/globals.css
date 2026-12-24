@@ -12,3 +12,9 @@ html,body{overflow-x:hidden}body{background:#070b1f;color:#f1f5f9;font-family:In
 button:disabled{opacity:.5}img,video{max-width:100%}@media(max-width:640px){.wrap{padding:1.25rem .9rem 4rem}.card{padding:1rem}}
 
 .input{font-size:16px;min-height:2.75rem}button,a.btn,a.btn-ghost{touch-action:manipulation}.card{overflow-wrap:anywhere}select.input,textarea.input{max-width:100%}
+
+/* Premium homepage touches */
+.hero-glow{position:absolute;inset:-6rem -4rem auto;height:22rem;background:radial-gradient(closest-side,rgba(168,85,247,.28),rgba(37,99,235,.14),transparent);filter:blur(10px);pointer-events:none}
+.card-hover{transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.card-hover:hover{transform:translateY(-3px);border-color:rgba(216,180,254,.45);background:rgba(255,255,255,.075)}
+details.card summary::-webkit-details-marker{display:none}
