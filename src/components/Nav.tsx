@@ -1,5 +1,5 @@
 "use client"; import Link from "next/link"; import {useEffect,useState} from "react"; import {getSupabase,ADMIN_EMAIL} from "@/lib/supabase/client";
-const links=[["Home","/"],["Studio","/studio"],["AI Editor","/editor"],["Pricing","/pricing"],["Dashboard","/dashboard"],["My Videos","/my-videos"],["Wallet","/wallet"],["Store","/store"],["Affiliate","/affiliate"]];
+const links=[["Home","/"],["Studio","/studio"],["AI Editor","/editor"],["Free Video","/free-generator"],["Pricing","/pricing"],["Dashboard","/dashboard"],["My Videos","/my-videos"],["Wallet","/wallet"],["Store","/store"],["Affiliate","/affiliate"]];
 export default function Nav(){const [email,setEmail]=useState<string|null>(null),[open,setOpen]=useState(false);
  useEffect(()=>{const s=getSupabase(); if(!s)return; s.auth.getUser().then(({data})=>setEmail(data.user?.email??null));
   const {data}=s.auth.onAuthStateChange((_e,session)=>setEmail(session?.user?.email??null)); return ()=>data.subscription.unsubscribe();},[]);
@@ -12,7 +12,7 @@ export default function Nav(){const [email,setEmail]=useState<string|null>(null)
    <div className="flex items-center gap-2 shrink-0">
    {email?<button className="btn-ghost hidden sm:inline-flex" onClick={async()=>{await getSupabase()?.auth.signOut();location.href="/";}}>Logout</button>
    :<><Link className="btn-ghost hidden sm:inline-flex" href="/login">Login</Link><Link className="btn" href="/signup">Start Free</Link></>}
-   <button className="btn-ghost md:hidden! px-3!" aria-expanded={open} aria-label="Toggle navigation menu"
+   <button className="btn-ghost md:hidden !px-3" aria-expanded={open} aria-label="Toggle navigation menu"
     onClick={()=>setOpen(!open)}>{open?"✕":"☰"}</button></div>
   </div>
   {open&&<nav className="md:hidden border-t border-white/10 px-4 py-2 grid text-slate-200">

@@ -19,5 +19,23 @@ button:disabled{opacity:.5}img,video{max-width:100%}@media(max-width:640px){.wra
 .card-hover:hover{transform:translateY(-3px);border-color:rgba(216,180,254,.45);background:rgba(255,255,255,.075)}
 details.card summary::-webkit-details-marker{display:none}
 
-/* Keep footer content clear of floating chat/cookie UI */
-body{padding-bottom:5.5rem}
+/* Premium homepage (scoped vm-*) */
+.vm-home{padding-bottom:4.5rem}
+.vm-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 75% 65% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.vm-orb{position:absolute;border-radius:9999px;filter:blur(70px);pointer-events:none}
+.vm-orb-a{width:26rem;height:26rem;top:-10rem;left:-6rem;background:rgba(139,92,246,.28)}
+.vm-orb-b{width:22rem;height:22rem;top:-6rem;right:-5rem;background:rgba(14,165,233,.20)}
+.vm-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:800;letter-spacing:.14em;color:#e9d5ff;border:1px solid rgba(216,180,254,.3);background:rgba(168,85,247,.1);border-radius:999px;padding:.45rem 1rem}
+.vm-section-eyebrow{text-align:center;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f0abfc}
+.vm-h2{text-align:center;font-size:clamp(1.65rem,4vw,2.35rem);font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-top:.6rem}
+.vm-btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.7rem;font-size:1rem;box-shadow:0 12px 32px -8px rgba(124,58,237,.55);transition:transform .15s ease,box-shadow .15s ease}
+.vm-btn-primary:hover{transform:translateY(-1px);box-shadow:0 16px 38px -8px rgba(124,58,237,.65)}
+.vm-btn-ghost{padding:.85rem 1.5rem;font-size:1rem;font-weight:700;background:rgba(255,255,255,.03);transition:border-color .15s ease,background .15s ease}
+.vm-btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.vm-card{display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);border-radius:1.25rem;padding:1.5rem;transition:transform .18s ease,border-color .18s ease}
+.vm-card:hover{transform:translateY(-3px);border-color:rgba(216,180,254,.4)}
+.vm-icon-badge{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:.85rem;color:#e9d5ff;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(37,99,235,.25));border:1px solid rgba(216,180,254,.3)}
+.vm-float-card{position:absolute;align-items:center;gap:.65rem;font-size:.8rem;line-height:1.35;background:rgba(11,16,38,.92);border:1px solid rgba(255,255,255,.12);border-radius:1rem;padding:.7rem 1rem;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:2}
+.vm-thumb-lines{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.14) 0 2px,transparent 2px 26px)}
+.vm-home details.vm-card summary::-webkit-details-marker{display:none}
+@media(max-width:640px){.vm-card{padding:1.2rem}.vm-btn-primary,.vm-btn-ghost{width:100%;justify-content:center}}
