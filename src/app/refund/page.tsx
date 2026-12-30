@@ -1,2 +1,4 @@
 import {LegalPage} from "@/components/monetization";
-export default function Page(){return <LegalPage slug="refund" title="Refund Policy" fallback={'Paid memberships and credit packs activate only after server-verified payment. If a paid generation fails and credits were charged, those credits are refunded. Contact the owner within 14 days for billing errors. Free/reward credits are never refundable for cash.'}/>}
+export default function Page(){return <LegalPage slug="refund" title="Refund Policy" fallback={`Paid memberships and credit packs activate only after server-verified payment. If a paid generation fails and credits were charged, those credits are refunded to your balance.
+If you believe you were charged in error — for example a duplicate payment or a plan that did not activate — contact us within 14 days of the charge with your account email and payment details so we can investigate and correct it.
+Free signup credits, daily reward credits and other promotional credits have no cash value and are never refundable for cash. Credits already spent on successful generations cannot be refunded, because the generation cost has been incurred.`}/>}
