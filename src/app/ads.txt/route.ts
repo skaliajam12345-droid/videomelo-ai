@@ -1,9 +1,8 @@
-// Serves /ads.txt for AdSense. Uses NEXT_PUBLIC_ADSENSE_CLIENT when set
-// (format ca-pub-XXXXXXXXXXXXXXXX), otherwise the site owner's real
-// publisher ID below as fallback. Publisher IDs are public, not secrets.
+// Serves /ads.txt for AdSense with the site owner's real publisher ID.
+// Publisher IDs are public, not secrets. Hardcoded so a wrong env value
+// cannot override it.
 export function GET() {
-  const client =
-    process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || "ca-pub-4672383580038679";
+  const client = "ca-pub-4672383580038679";
   const body =
     client && /^ca-pub-\d+$/.test(client)
       ? `google.com, ${client.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`
