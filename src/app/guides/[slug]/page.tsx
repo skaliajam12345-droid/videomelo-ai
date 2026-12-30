@@ -45,6 +45,7 @@ export default async function GuidePage({
         </Link>
       </p>
       <h1 className="h1 mt-4">{guide.title}</h1>
+      <p className="text-sm text-slate-400 mt-3">By {guide.author} · Published {guide.published} · Updated {guide.updated}</p>
       <p className="muted mt-5 leading-relaxed">{guide.intro}</p>
 
       {guide.sections.map((section) => (
