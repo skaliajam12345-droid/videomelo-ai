@@ -130,7 +130,7 @@ export default function FreeGenerator() {
   return (
     <main style={{ maxWidth: 860, margin: "0 auto", padding: "24px 16px" }}>
       <h1>🎞️ Free AI Slideshow Video</h1>
-      <p className="muted">Type a topic — AI makes 5 scene images free, then your browser turns them into a moving video with zoom, pan and captions. No credits, no watermark, no signup needed. This is an animated slideshow; for full AI motion video use <a href="/studio">Studio</a>.</p>
+      <p className="muted">Type a topic — AI makes 5 scene images free, then your browser turns them into a moving video with zoom, pan and captions. No credits, no watermark, no signup needed — the slideshow is always free and never touches your Studio credit balance (50 free signup credits + 10 daily). This is an animated slideshow; for full AI motion video use <a href="/studio">Studio</a>.</p>
       <div className="card" style={{ display: "grid", gap: 12 }}>
         <input value={topic} onChange={e => setTopic(e.target.value)} placeholder="Topic, e.g. a brave cat exploring a jungle" style={{ padding: 12, borderRadius: 10, width: "100%" }} />
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
