@@ -52,12 +52,33 @@ const steps = [
   ["Edit & publish", "Polish it free in the AI Editor — trim, text, captions — then upload anywhere."],
 ];
 
+
+const promptIdeas = [
+  { cat: "Shorts · 9:16", grad: "from-violet-600 to-fuchsia-600", prompt: "A funny cat in sunglasses dancing on a rooftop at sunset, city lights behind, energetic camera push-in, vertical video", href: "/studio", cta: "Try in Studio" },
+  { cat: "Kids rhyme · 16:9", grad: "from-amber-400 to-rose-500", prompt: "Four cute cartoon friends — a bear, a rabbit, an elephant and a star — dancing and counting balloons from 1 to 10, bright colours, 3D cartoon", href: "/studio", cta: "Try in Studio" },
+  { cat: "Satisfying loop · 9:16", grad: "from-sky-500 to-indigo-600", prompt: "Glossy paint swirling into a perfect rainbow spiral, smooth slow motion, seamless loop, vertical video", href: "/studio", cta: "Try in Studio" },
+  { cat: "Story scene · 16:9", grad: "from-indigo-600 to-blue-700", prompt: "A lone astronaut receives a mysterious signal on a dark planet, cinematic lighting, slow dolly shot, film look", href: "/studio", cta: "Try in Studio" },
+  { cat: "Product promo · 1:1", grad: "from-emerald-400 to-teal-600", prompt: "A bottle of perfume rotating on a marble table with soft golden light and floating petals, luxury product video", href: "/studio", cta: "Try in Studio" },
+  { cat: "Free slideshow · No credits", grad: "from-fuchsia-500 to-purple-700", prompt: "Topic idea: “5 amazing facts about elephants” — or any topic you like. Five captioned scenes, rendered free in your browser.", href: "/free-generator", cta: "Make it free" },
+];
+
+const templates = [
+  { title: "Ranking Shorts template", format: "9:16 · 15-30s", steps: ["Generate 3-5 short clips in Studio", "Join them in the free Editor", "Add big ranking numbers + captions", "Export with no watermark, upload"], href: "/editor", cta: "Open the Editor" },
+  { title: "Kids song template", format: "16:9 · 1-3 min", steps: ["Generate one scene per lyric line", "Keep the same characters with Image to Video", "Add lyrics as captions in the Editor", "Export and upload as a full video"], href: "/studio", cta: "Start in Studio" },
+  { title: "Story / short film template", format: "16:9 · scene by scene", steps: ["Write your story as short scenes", "Generate each scene with consistent characters", "Join, trim and caption in the Editor", "Publish part by part or as one film"], href: "/studio", cta: "Start in Studio" },
+  { title: "Free slideshow template", format: "Any topic · 0 credits", steps: ["Type any topic in the Free Generator", "AI makes 5 scene images with captions", "Your browser renders the moving video", "Download free — no signup, no watermark"], href: "/free-generator", cta: "Make one free" },
+];
+
 const faqs: [string, string][] = [
   ["Is generation real?", "Yes — Studio generates real AI video (PixVerse V6). You see the credit cost first and confirm before anything is charged. The AI Editor and slideshow generator are free and need no credits."],
   ["How many free credits do I get?", "50 credits when you sign up, plus a 10-credit daily reward. Failed generations are refunded automatically."],
   ["Is the AI Editor really free?", "Yes. Trim, speed, text, AI captions and export run in your browser, with no watermark and no credits. Your video file is not uploaded."],
   ["What sizes can I make?", "Vertical 9:16 for Shorts and Reels, wide 16:9 for YouTube, and square 1:1 for social feeds."],
   ["Can I use the videos on my channel?", "Yes — creators use VideoMelo for Shorts, kids content, stories and promos. As with any AI tool, check your platform's AI-content disclosure rules when you upload."],
+  ["Do I need an account for the free tools?", "No. The AI Editor and the free slideshow generator work without signup and without credits. An account is only needed for Studio generation, so your 50 free credits and daily rewards can be saved to you."],
+  ["What is the difference between Studio and the free slideshow?", "Studio generates real AI motion video from your prompt or image and uses credits (cost shown first). The free slideshow turns a topic into five AI scene images with captions and camera movement, rendered in your browser for free — great for facts, quotes and educational clips."],
+  ["Can I make videos on my phone?", "Yes. VideoMelo is mobile-first — Studio, the Editor and the free generator all work in a phone browser, with big touch-friendly controls and vertical 9:16 formats for Shorts and Reels."],
+  ["How do credits work?", "You get 50 credits at signup and 10 more every day. Studio shows the exact cost before you confirm, credits are charged only after you approve, and failed generations are refunded automatically."],
   ["What if a generation fails?", "Your credits are refunded. You are never charged for a video that did not generate."],
 ];
 
@@ -216,6 +237,99 @@ export default function Home() {
           </div>
         </section>
 
+
+        {/* ---------------- Prompt ideas gallery ---------------- */}
+        <section className="pt-16 sm:pt-20">
+          <p className="vm-section-eyebrow">No blank page</p>
+          <h2 className="vm-h2">Start from a prompt that works</h2>
+          <p className="muted text-center max-w-xl mx-auto mt-3">
+            Copy an idea, change the character or place, and make it yours.
+            Good prompts name the subject, the action, the style and the format.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+            {promptIdeas.map((idea) => (
+              <article key={idea.prompt} className="vm-card">
+                <span className={`self-start text-[11px] font-black tracking-wide text-white bg-gradient-to-r ${idea.grad} rounded-full px-2.5 py-1`}>{idea.cat}</span>
+                <p className="text-sm leading-relaxed mt-4 flex-1 text-slate-200">“{idea.prompt}”</p>
+                <Link href={idea.href} className="mt-5 inline-flex items-center gap-1.5 font-bold text-sm text-fuchsia-300 hover:text-fuchsia-200">
+                  {idea.cta} <Icon name="arrow" className="w-4 h-4" />
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p className="muted text-center text-sm mt-6">
+            Tip: one clear action per clip works best — “dancing”, “splashing”, “running towards camera”.
+          </p>
+        </section>
+
+        {/* ---------------- Templates / workflows ---------------- */}
+        <section className="pt-16 sm:pt-20">
+          <p className="vm-section-eyebrow">Creator workflows</p>
+          <h2 className="vm-h2">Templates for videos people publish</h2>
+          <p className="muted text-center max-w-xl mx-auto mt-3">
+            The same workflows creators use for daily Shorts, kids channels,
+            stories and promos — step by step, with free tools where possible.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-4 mt-10">
+            {templates.map((t) => (
+              <article key={t.title} className="vm-card">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-bold text-lg tracking-tight">{t.title}</h3>
+                  <span className="text-[11px] font-bold tracking-wide text-slate-400 border border-white/10 rounded-full px-2.5 py-1 shrink-0">{t.format}</span>
+                </div>
+                <ol className="mt-4 space-y-2.5 flex-1">
+                  {t.steps.map((step, i) => (
+                    <li key={step} className="flex gap-2.5 text-sm muted leading-relaxed">
+                      <span className="w-5 h-5 rounded-full bg-violet-500/20 border border-violet-400/40 text-violet-200 text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+                <Link href={t.href} className="mt-5 inline-flex items-center gap-1.5 font-bold text-sm text-fuchsia-300 hover:text-fuchsia-200">
+                  {t.cta} <Icon name="arrow" className="w-4 h-4" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------------- Honest by design ---------------- */}
+        <section className="pt-16 sm:pt-20">
+          <p className="vm-section-eyebrow">Honest by design</p>
+          <h2 className="vm-h2">No fake “unlimited free” promises</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+            {[
+              ["shield", "Real generation", "Studio really generates AI video. If a tool is a slideshow, we label it a slideshow — never dressed up as full motion."],
+              ["wallet", "Price before you pay", "The exact credit cost is quoted before generation. Nothing is charged until you confirm."],
+              ["refresh", "Failures refunded", "If a generation fails, your credits come back automatically. You never pay for a video that did not generate."],
+              ["check", "Free tools stay free", "The Editor and slideshow generator need no credits, no watermark and no signup — editing happens in your browser."],
+            ].map(([icon, title, desc]) => (
+              <div key={title} className="vm-card">
+                <span className="vm-icon-badge"><Icon name={icon} className="w-5 h-5" /></span>
+                <h3 className="font-bold mt-4 tracking-tight">{title}</h3>
+                <p className="muted text-sm leading-relaxed mt-2">{desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="max-w-3xl mx-auto mt-10 text-center">
+            <h3 className="font-bold text-lg tracking-tight">A free AI video generator built for small creators</h3>
+            <p className="muted text-sm leading-relaxed mt-3">
+              VideoMelo AI helps creators turn text and images into videos for
+              YouTube Shorts, TikTok, Instagram Reels and full YouTube uploads —
+              funny animal rankings, kids songs and rhymes, satisfying loops,
+              short stories and product promos. Start with{" "}
+              <Link href="/free-generator" className="text-fuchsia-300 font-semibold">the free slideshow generator</Link>,
+              polish any clip in{" "}
+              <Link href="/editor" className="text-fuchsia-300 font-semibold">the free AI Editor</Link>,
+              and use{" "}
+              <Link href="/studio" className="text-fuchsia-300 font-semibold">Studio</Link>{" "}
+              when you want full AI motion with consistent characters. Everything
+              works on a phone, formats cover 9:16, 16:9 and 1:1, and you always
+              see the credit cost before you confirm.
+            </p>
+          </div>
+        </section>
+
         {/* ---------------- How it works ---------------- */}
         <section className="pt-16 sm:pt-20">
           <p className="vm-section-eyebrow">Simple from start to finish</p>
@@ -271,6 +385,35 @@ export default function Home() {
                 <Link className="btn-ghost vm-btn-ghost" href="/pricing">See pricing</Link>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ---------------- Creator guides ---------------- */}
+        <section className="pt-16 sm:pt-20">
+          <p className="vm-section-eyebrow">Learn before you spend</p>
+          <h2 className="vm-h2">Creator guides</h2>
+          <p className="muted text-center max-w-2xl mx-auto mt-4 leading-relaxed">
+            Free, practical guides to AI video: how generation works, how to
+            write prompts that produce usable clips, and how to make slideshow
+            videos without spending a single credit.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2 max-w-4xl mx-auto mt-10">
+            {[
+              ["How an AI Video Generator Works", "Text-to-video and image-to-video explained in plain language — why clips are short, how credits work, and how longer videos are assembled scene by scene.", "/guides/how-ai-video-generator-works"],
+              ["AI Video Prompt Guide", "The five-part prompt structure (subject, action, setting, camera, style) with copy-ready examples for Shorts, kids' songs and promos.", "/guides/ai-video-prompt-guide"],
+              ["Slideshow Video Guide", "Make captioned, animated slideshow videos free in your browser — topic, scene list, hook-first captions and the right format for each platform.", "/guides/slideshow-video-guide"],
+              ["Frequently Asked Questions", "Free credits, refunds, the free editor, formats, publishing AI videos, privacy and support — straight answers, no hype.", "/guides/faq"],
+            ].map(([title, desc, href]) => (
+              <article key={href} className="vm-card">
+                <h3 className="font-bold tracking-tight">
+                  <Link className="hover:underline" href={href}>{title}</Link>
+                </h3>
+                <p className="muted text-sm leading-relaxed mt-2">{desc}</p>
+                <Link className="inline-block mt-3 text-fuchsia-300 text-sm font-semibold hover:underline" href={href}>
+                  Read the guide →
+                </Link>
+              </article>
+            ))}
           </div>
         </section>
 
