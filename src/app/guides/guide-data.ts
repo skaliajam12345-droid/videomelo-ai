@@ -1,6 +1,9 @@
 export type GuideSection = { heading: string; paragraphs: string[]; bullets?: string[] };
 export type Guide = {
   slug: string;
+  author: string;
+  published: string;
+  updated: string;
   title: string;
   description: string;
   intro: string;
@@ -11,6 +14,9 @@ export type Guide = {
 export const GUIDES: Guide[] = [
   {
     slug: "how-ai-video-generator-works",
+    author: "VideoMelo Team",
+    published: "2026-12-30",
+    updated: "2026-12-30",
     title: "How an AI Video Generator Works",
     description:
       "A plain-language guide to text-to-video and image-to-video: what the model does, why clips are short, how credits work on VideoMelo AI, and how to plan a longer video scene by scene.",
@@ -60,6 +66,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "ai-video-prompt-guide",
+    author: "VideoMelo Team",
+    published: "2026-12-30",
+    updated: "2026-12-30",
     title: "AI Video Prompt Guide: Write Prompts That Work",
     description:
       "How to write text-to-video and image-to-video prompts that produce usable clips: subject, action, setting, camera, style, worked examples for Shorts, kids' songs and product promos, and common mistakes.",
@@ -113,6 +122,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "slideshow-video-guide",
+    author: "VideoMelo Team",
+    published: "2026-12-30",
+    updated: "2026-12-30",
     title: "Slideshow Video Guide: Make Videos Without Generation Credits",
     description:
       "How to make a captioned, animated slideshow video for free in your browser: choosing a topic, writing scenes, captions that hold attention, formats for Shorts and YouTube, and when to use Studio instead.",
@@ -160,6 +172,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "faq",
+    author: "VideoMelo Team",
+    published: "2026-12-30",
+    updated: "2026-12-30",
     title: "VideoMelo AI — Frequently Asked Questions",
     description:
       "Answers about VideoMelo AI: free credits, how Studio generation and refunds work, the free editor and slideshow generator, formats, publishing AI videos, accounts, privacy and support.",
@@ -202,6 +217,245 @@ export const GUIDES: Guide[] = [
       { label: "Pricing and credits", href: "/pricing" },
       { label: "Contact us", href: "/contact" },
       { label: "Privacy policy", href: "/privacy" },
+    ],
+  },
+  {
+    slug: "shorts-hook-first-two-seconds",
+    author: "VideoMelo Team",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    title: "The First Two Seconds: Hooking Shorts Viewers",
+    description: "Why viewers swipe away in the first two seconds of a Short, and how to design a hook frame, opening caption and first scene that earns the next ten seconds.",
+    intro: "Most Shorts are not lost in the middle; they are lost at the start. Viewers decide almost instantly whether to keep watching or swipe, usually before your story, song or joke has even begun. That means the first frame and the first two seconds are not decoration \u2014 they are the most valuable part of the whole video, and they deserve to be planned before anything else.",
+    sections: [
+      {
+        heading: "What a hook actually is",
+        paragraphs: [
+          "A hook is a reason to stay, visible immediately. It can be a surprising action already happening, a question the viewer wants answered, a before-and-after promise, or a character in the middle of a problem. What it cannot be is a logo, a slow fade-in, an empty landscape, or a title card that explains what is about to happen. By the time a title card finishes, the swipe decision has already been made.",
+          "Design your opening frame as if it were a thumbnail: one clear subject, large in the frame, an expressive moment, and a few big readable words if text helps. If someone saw only that frame with the sound off, they should already be curious.",
+        ],
+        bullets: [
+          "Start mid-action, not before the action.",
+          "One subject, large and clear, in frame one.",
+          "Keep opening text to a few big words.",
+          "No logos, fades or slow intros.",
+        ],
+      },
+      {
+        heading: "Building the hook scene first",
+        paragraphs: [
+          "When you plan a video scene by scene, write the hook scene first and generate or film it first. For an AI clip, prompt the moment of highest action or emotion rather than the setup: the cat already mid-jump, the character already reacting, the transformation already starting. Setup can be compressed into a caption or skipped entirely; viewers are good at filling in context once they are interested.",
+          "Length matters too. For most Shorts, a tight 15 to 22 seconds with no dead air holds attention better than a longer cut with pauses. Trim any moment where nothing changes, and end on a frame that loops naturally back to the opening when you can \u2014 a clean loop quietly earns replays.",
+        ],
+      },
+      {
+        heading: "Checking your own hook honestly",
+        paragraphs: [
+          "Watch your finished video the way a stranger would: phone in hand, sound off, thumb ready. If the first two seconds do not make you curious, they will not make anyone else curious either. Change the opening frame, move the strongest moment earlier, or shorten the setup, then test again. Small changes at the start usually move results more than any change in the middle.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Read the prompt guide", href: "/guides/ai-video-prompt-guide" },
+      { label: "Make a free slideshow video", href: "/free-generator" },
+      { label: "Open AI Studio", href: "/studio" },
+    ],
+  },
+  {
+    slug: "kids-learning-video-guide",
+    author: "VideoMelo Team",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    title: "Making Kids' Learning Videos That Hold Attention",
+    description: "How to make colours, numbers and alphabet videos for young children: consistent characters, one idea per scene, big clear text, real singing and safe, original content.",
+    intro: "Young children learn from repetition, music and characters they recognise. A good learning video is not a slideshow of flashcards; it is a small, cheerful performance where the same friendly characters sing, move and point at exactly the thing being taught, one idea at a time. This guide explains the structure that works and the mistakes that make children (and parents) click away.",
+    sections: [
+      {
+        heading: "One topic, consistent characters",
+        paragraphs: [
+          "Pick one topic per video \u2014 colours, counting to ten, or the alphabet \u2014 and teach only that. Use the same main characters in every video so children recognise them instantly; changing the cast each time throws away the familiarity you have built. When you generate scenes with AI, repeat the exact same character description in every prompt, or start each scene from the same reference image with image-to-video, so the characters stay identical from scene to scene.",
+          "Change the background to match the topic \u2014 a garden for colours, a classroom for numbers \u2014 but keep the characters, their colours and their clothes the same. Consistency is what turns single videos into a channel children ask for again.",
+        ],
+      },
+      {
+        heading: "Sing it, show it, write it big",
+        paragraphs: [
+          "Children remember what they sing. A simple, truly sung song with a repeating pattern beats spoken lists: name the colour, show the colour filling the screen, and put the word on screen in very large, clear letters at the same moment. Whatever the lyric mentions should be visible on screen at that moment \u2014 if the song says red apple, a red apple should be there, big and unmistakable.",
+          "Keep characters moving and dancing through the whole video rather than standing still next to text. Full-screen, colourful, moving scenes hold young attention far better than small characters in a corner. A friendly spoken or sung introduction that names the topic also helps parents understand instantly what the video teaches.",
+        ],
+        bullets: [
+          "One topic per video.",
+          "Same characters every time.",
+          "Big clear word on screen as it is sung.",
+          "Characters moving throughout, full screen.",
+        ],
+      },
+      {
+        heading: "Safety and originality",
+        paragraphs: [
+          "Make your own songs, characters and scenes. Copying another channel's video, music or characters risks copyright strikes and channel removal, and platforms apply stricter rules to content made for children, including limits on comments and personalised ads. Check the platform's current made-for-kids rules before publishing, mark the audience correctly, and keep everything in the video appropriate, gentle and free of anything you would not want your own child to copy.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Image-to-video for consistent characters", href: "/guides/image-to-video-guide" },
+      { label: "How an AI video generator works", href: "/guides/how-ai-video-generator-works" },
+      { label: "Try the free slideshow generator", href: "/free-generator" },
+    ],
+  },
+  {
+    slug: "ai-video-credits-and-free-limits",
+    author: "VideoMelo Team",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    title: "AI Video Credits and Free Limits, Explained Honestly",
+    description: "Why AI video generation costs credits, what free tiers really include across the industry, and exactly what is free on VideoMelo AI \u2014 no unlimited-free promises.",
+    intro: "Every AI video tool faces the same physics: rendering moving images with a large model costs real computing power for every second of video. That is why no honest service offers unlimited free generation. Free tiers exist so you can test quality and learn the workflow, and understanding how they work helps you plan a channel without wasting your allowance.",
+    sections: [
+      {
+        heading: "How free tiers usually work",
+        paragraphs: [
+          "Across the industry, free plans typically give a small number of credits \u2014 sometimes once at signup, sometimes a small daily amount that expires if unused. Free output often carries a visible watermark, is limited to lower resolution, or is licensed for personal, non-commercial use only, which means it cannot safely be used in monetised videos. Allowances also change frequently, so a number in an old blog post or video may no longer be true; always check inside your own account before planning around it.",
+          "The practical lesson is to spend free credits on tests: check whether a model keeps your character consistent, whether the motion looks right, and whether the style fits your channel, before committing to a series. Save finished, publishable work for output whose licence and watermark status you have verified.",
+        ],
+        bullets: [
+          "Free credits are for testing, not unlimited production.",
+          "Check watermark and commercial-use terms before publishing.",
+          "Daily credits often expire \u2014 use them or lose them.",
+          "Verify current limits in your account; they change.",
+        ],
+      },
+      {
+        heading: "What is free on VideoMelo AI",
+        paragraphs: [
+          "VideoMelo is built to be transparent about this. The AI Editor and the free slideshow generator run in your browser and cost no credits at all, with no watermark on Editor exports and no signup needed. Studio generation, which renders real AI motion video on a provider's computers, uses credits: every account starts with 50 free credits and receives a 10-credit daily reward. Studio always shows the exact credit cost before you confirm, charges only after you approve, and refunds credits automatically if a generation fails.",
+          "That split is deliberate. Editing, captions and slideshow videos cost us almost nothing to offer, so they are free. Generation costs real money per clip, so it is priced in credits with the cost shown up front. If a site promises unlimited free AI motion video, ask what is hidden: usually a watermark, a long queue, a non-commercial licence, or a paywall after the first clip.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Pricing and credits", href: "/pricing" },
+      { label: "Make a free slideshow video", href: "/free-generator" },
+      { label: "Frequently asked questions", href: "/guides/faq" },
+    ],
+  },
+  {
+    slug: "image-to-video-guide",
+    author: "VideoMelo Team",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    title: "Image to Video: Animating a Still Picture",
+    description: "How image-to-video works, why it keeps characters consistent, what makes a good starting image, and how to describe motion so the result looks natural.",
+    intro: "Image-to-video starts where text-to-video cannot: with an exact picture. You supply the first frame \u2014 your character, your product, your scene \u2014 and describe how it should move. Because the starting image is fixed, colours, faces and style stay far more consistent than generating from text alone, which is why series creators rely on it.",
+    sections: [
+      {
+        heading: "Choosing a good starting image",
+        paragraphs: [
+          "Use a clear, high-resolution image with one main subject and room around it for movement. A character already at the edge of the frame has nowhere to walk; a cluttered background gives the model too much to keep track of and can produce warping. Match the image shape to your target format \u2014 a vertical image for a 9:16 Short \u2014 so nothing important is cropped away.",
+          "If the image contains text, expect it to distort as it moves. It is almost always better to generate clean pictures and add titles and captions afterwards in an editor, where the words stay sharp and readable.",
+        ],
+      },
+      {
+        heading: "Describing motion, not the picture",
+        paragraphs: [
+          "Your prompt should describe what changes, not repeat what is already visible. Say how the subject moves, how the camera moves, and what the mood is: for example, the character waves and smiles, the camera slowly pushes in, leaves drift in a gentle breeze. One main action and one camera move per clip gives the cleanest result; asking for running, jumping, spinning and a camera orbit in five seconds usually produces mush.",
+          "Keep clips short and chain them. A story built from several short, clean scenes joined in an editor looks far better than one long clip where the character slowly melts. Reuse the same reference image for each scene of a series so the character stays identical throughout.",
+        ],
+        bullets: [
+          "Describe motion and camera, not the static scene.",
+          "One action, one camera move per clip.",
+          "Reuse the same reference image across a series.",
+          "Add text later in the editor, not in the image.",
+        ],
+      },
+      {
+        heading: "Honest limits",
+        paragraphs: [
+          "Image-to-video cannot invent what the picture does not contain: the back of a character, a room behind a wall, or perfect hands in fast motion may still come out wrong. Check every clip before building on it, and treat a failed or ugly result as information \u2014 simplify the motion, shorten the clip, or choose a cleaner starting image. On VideoMelo, failed Studio generations refund their credits, so a technical failure never costs you.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Open AI Studio", href: "/studio" },
+      { label: "Read the prompt guide", href: "/guides/ai-video-prompt-guide" },
+      { label: "Kids' learning video guide", href: "/guides/kids-learning-video-guide" },
+    ],
+  },
+  {
+    slug: "captions-and-on-screen-text",
+    author: "VideoMelo Team",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    title: "Captions and On-Screen Text That People Actually Read",
+    description: "Why most short video is watched on mute, how to write captions that carry the story, and the size, timing and placement rules that keep text readable on a phone.",
+    intro: "A large share of short-form video is watched with the sound off \u2014 on a bus, at work, next to a sleeping child. If your story only works with audio, a silent viewer sees moving pictures with no meaning and swipes away. Captions and well-placed on-screen text are how a video survives mute, and they also help viewers who are deaf or hard of hearing follow along.",
+    sections: [
+      {
+        heading: "Write captions for the eye, not the ear",
+        paragraphs: [
+          "On-screen text should be shorter than speech. A few big words per line, appearing exactly when the moment happens, beats a paragraph of small subtitles. Put the hook words in the first frame, label each new scene or step as it starts, and end with one clear question or line that invites a comment. If a viewer reads only your captions, they should still understand the whole video.",
+          "Keep text away from the edges of the frame, where platform buttons, titles and progress bars sit. The safe area is roughly the middle of the screen; text placed at the very bottom is often covered by the caption and username overlay.",
+        ],
+        bullets: [
+          "Few words, very large, high contrast.",
+          "Text appears when the moment happens.",
+          "Keep text in the middle safe area.",
+          "Hook words in frame one; question at the end.",
+        ],
+      },
+      {
+        heading: "Timing and style",
+        paragraphs: [
+          "Match text timing to the action or lyric it belongs to \u2014 text that arrives early spoils the moment, and text that arrives late confuses. One consistent style across a series (same font feel, same colours, same position) makes your videos recognisable in a feed before the viewer reads a word. Avoid covering the main subject's face or the action itself; if the text and the subject fight for the same space, move the text or shrink the scene, never hide the point of the video.",
+          "In VideoMelo's free Editor you can add bold text and captions, adjust timing, and export with no watermark, all in your browser. Adding text in the editor rather than asking an AI model to draw it keeps every letter sharp and spelled correctly.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Open the free Editor", href: "/editor" },
+      { label: "The first two seconds", href: "/guides/shorts-hook-first-two-seconds" },
+      { label: "Slideshow video guide", href: "/guides/slideshow-video-guide" },
+    ],
+  },
+  {
+    slug: "publish-checklist-copyright-ai-disclosure",
+    author: "VideoMelo Team",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    title: "Before You Publish: Copyright, AI Disclosure and Quality Checks",
+    description: "A practical pre-publish checklist for AI video creators: original content, music and clip licences, platform AI-disclosure rules, and a final quality pass.",
+    intro: "Publishing is where good videos get into trouble. A clip with the wrong licence, music you do not have rights to, or missing AI disclosure can mean a claim, a strike, or a removed video \u2014 sometimes weeks later, after it has started to grow. A five-minute check before you press publish protects the whole channel.",
+    sections: [
+      {
+        heading: "Originality and licences",
+        paragraphs: [
+          "Publish content you made or have a clear licence to use. Re-uploading, dubbing, or lightly editing someone else's video \u2014 changing colours, speed or sound to dodge detection \u2014 is still copying, and platforms treat it that way. The same applies to music: use tracks from the platform's own audio library or music you have licensed, and check whether a free AI tool's output is actually licensed for commercial, monetised use before putting it in a video you earn from. Watermarked or non-commercial free output is for testing, not publishing.",
+          "Keep a simple record of where each clip, image and track came from and what its licence allows. If you cannot point to the permission, do not publish it.",
+        ],
+        bullets: [
+          "Your own content or a clear licence \u2014 nothing else.",
+          "Music from the platform library or licensed tracks.",
+          "Check free-tier output licence before monetised use.",
+          "Keep a source and licence note per video.",
+        ],
+      },
+      {
+        heading: "AI disclosure and platform rules",
+        paragraphs: [
+          "Platforms increasingly require creators to disclose realistic AI-generated or AI-altered content, and rules differ by platform and content type, with stricter requirements for content made for children. Read the current disclosure rules where you publish and follow them exactly; honest labelling protects your channel and your viewers. Also check the ordinary things: correct audience setting, an accurate title that matches the video, and no misleading thumbnail promises the video does not keep.",
+        ],
+      },
+      {
+        heading: "The final quality pass",
+        paragraphs: [
+          "Watch the finished video once, start to finish, on your phone, with sound off and then with sound on. Check the first frame hooks, captions are readable and correctly timed, characters stay consistent, nothing important is covered by text or platform buttons, and the ending loops or lands cleanly. Fixing one visible flaw before publishing is worth more than any optimisation after.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Credits and free limits explained", href: "/guides/ai-video-credits-and-free-limits" },
+      { label: "Terms of service", href: "/terms" },
+      { label: "Frequently asked questions", href: "/guides/faq" },
     ],
   },
 ];

@@ -29,6 +29,7 @@ export default function GuidesPage() {
               </Link>
             </h2>
             <p className="muted mt-2 leading-relaxed">{g.description}</p>
+            <p className="text-xs text-slate-500 mt-2">By {g.author} · Published {g.published} · Updated {g.updated}</p>
             <Link
               className="inline-block mt-4 text-fuchsia-400 font-semibold hover:underline"
               href={`/guides/${g.slug}`}
