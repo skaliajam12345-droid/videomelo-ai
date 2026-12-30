@@ -388,6 +388,35 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ---------------- Free limits, honestly ---------------- */}
+        <section className="pt-16 sm:pt-20">
+          <p className="vm-section-eyebrow">No fake unlimited-free</p>
+          <h2 className="vm-h2">Free limits, stated plainly</h2>
+          <p className="muted text-center max-w-2xl mx-auto mt-4 leading-relaxed">
+            AI motion generation costs real computing power per clip, so no honest
+            tool is unlimited-free. Here is exactly what is free on VideoMelo,
+            and what uses credits — before you spend anything.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-3 max-w-4xl mx-auto mt-10">
+            {[
+              ["Free, no credits", "The AI Editor and the 5-scene slideshow generator run in your browser: no credits, no watermark on Editor exports, no signup needed."],
+              ["Studio credits", "Real AI motion generation uses credits: 50 free at signup, +10 every day. The exact cost is shown before you confirm, and failed generations are refunded."],
+              ["Check any free tier", "Across the industry, free AI video usually means a few credits, a watermark, lower resolution, or a non-commercial licence. Always verify limits and licence before publishing monetised work."],
+            ].map(([title, desc]) => (
+              <article key={title} className="vm-card">
+                <h3 className="font-bold tracking-tight">{title}</h3>
+                <p className="muted text-sm leading-relaxed mt-2">{desc}</p>
+              </article>
+            ))}
+          </div>
+          <p className="muted text-center mt-6 text-sm">
+            Read the full explanation:{" "}
+            <Link className="underline" href="/guides/ai-video-credits-and-free-limits">
+              AI video credits and free limits
+            </Link>
+          </p>
+        </section>
+
         {/* ---------------- Creator guides ---------------- */}
         <section className="pt-16 sm:pt-20">
           <p className="vm-section-eyebrow">Learn before you spend</p>
