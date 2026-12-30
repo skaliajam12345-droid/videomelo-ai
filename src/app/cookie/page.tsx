@@ -1,2 +1,4 @@
 import {LegalPage} from "@/components/monetization";
-export default function Page(){return <LegalPage slug="cookie" title="Cookie Policy" fallback={'Essential cookies keep you logged in. Advertising cookies load only after AdSense approval, configuration, and your consent where required.'}/>}
+export default function Page(){return <LegalPage slug="cookie" title="Cookie Policy" fallback={`VideoMelo AI uses essential cookies and local storage to keep you signed in, remember your session and protect your account. These are required for the service to work.
+Analytics help us understand which pages and tools creators use so we can improve them. Advertising cookies load only after Google AdSense approval, configuration, and your consent where required; Google and its partners may then use cookies to serve and measure ads, and you can control ad personalisation in your Google account settings.
+You can clear or block cookies in your browser settings at any time, but blocking essential cookies will sign you out and may break account features.`}/>}
