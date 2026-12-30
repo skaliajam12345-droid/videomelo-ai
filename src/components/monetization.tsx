@@ -145,7 +145,7 @@ export function CookieConsent(){
  useEffect(()=>{const r=new URLSearchParams(location.search).get("ref"); if(r)localStorage.setItem("vm-ref",r); if(!localStorage.getItem("vm-cookie-consent"))setShow(true);},[]);
  if(!show)return null;
  const choose=(v:string)=>{localStorage.setItem("vm-cookie-consent",v);setShow(false);location.reload();};
- return <div className="fixed bottom-24 left-3 right-3 sm:left-auto sm:max-w-sm z-50 card shadow-2xl" role="dialog" aria-label="Cookie consent">
+ return <div className="fixed bottom-24 left-3 right-3 sm:bottom-3 sm:left-auto sm:max-w-sm z-[9999] card shadow-2xl" role="dialog" aria-label="Cookie consent">
   <b>Cookies</b><p className="muted text-sm mt-1">Essential cookies keep you logged in. Advertising cookies load only after AdSense approval and your consent. <Link className="underline" href="/cookie">Cookie Policy</Link></p>
   <div className="flex gap-2 mt-3">
    <button className="btn min-h-11" onClick={()=>choose("accepted")}>Accept</button>
@@ -159,6 +159,10 @@ export function LegalPage({slug,title,fallback}:{slug:string;title:string;fallba
   s.from("legal_pages").select("title,body").eq("slug",slug).maybeSingle()
    .then(({data})=>{if(data){setHeading(data.title);setBody(data.body);}});},[slug]);
  return <main className="wrap max-w-3xl"><h1 className="h1">{heading}</h1>
-  <div className="grid gap-4 mt-8 muted">{body.split(/\n+/).map((p,i)=><p key={i}>{p}</p>)}
-  <p className="text-sm">Last updated: December 2026 · <Link className="underline" href="/contact">Contact</Link></p></div></main>;
+  <div className="grid gap-4 mt-8 muted">{body.split(/\n+/).map((p,i)=>{
+   if(p.startsWith("## "))return <h2 key={i} className="text-2xl font-bold text-white mt-4">{p.slice(3)}</h2>;
+   if(p.startsWith("| "))return <div key={i} className="grid grid-cols-3 gap-3 border-b border-white/10 pb-2 text-sm">{p.slice(2).split(" | ").map((c,j)=><span key={j} className={i===0||c==="Type"?"font-bold text-white":""}>{c}</span>)}</div>;
+   if(p.startsWith("- "))return <p key={i} className="pl-4">• {p.slice(2)}</p>;
+   return <p key={i}>{p}</p>;})}
+  <p className="text-sm">Last updated: 30 December 2026 · Operator: VideoMelo AI · <Link className="underline" href="/contact">Contact</Link></p></div></main>;
 }
