@@ -158,12 +158,12 @@ export default function Home() {
       {/* ---------------- Hero ---------------- */}
       <section className="relative overflow-hidden">
         <div aria-hidden className="vm-hp-glow" />
-        <div className="relative max-w-6xl mx-auto px-4 pt-16 pb-14 sm:pt-24 text-center">
+        <div className="relative max-w-6xl mx-auto px-4 pt-12 pb-12 sm:pt-16 text-center">
           <p className="vm-eyebrow mx-auto">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             AI MOVIE WORKSPACE · FREE TO START
           </p>
-          <h1 className="mt-6 text-[2.6rem] leading-[1.05] sm:text-6xl font-black tracking-tight max-w-3xl mx-auto">
+          <h1 className="mt-6 text-[2.35rem] leading-[1.08] sm:text-5xl font-black tracking-tight max-w-3xl mx-auto">
             Plan the movie. Generate every scene.{" "}
             <span className="grad">Publish it.</span>
           </h1>

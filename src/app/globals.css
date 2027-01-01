@@ -126,3 +126,35 @@ details.card summary::-webkit-details-marker{display:none}
 .vm-hp-final{border:1px solid rgba(167,139,250,.3);border-radius:1.5rem;background:linear-gradient(180deg,rgba(124,58,237,.12),rgba(255,255,255,.02));padding:3rem 1.5rem}
 @media(max-width:900px){.vm-hp-preview-side{display:none}}
 @media(max-width:640px){.vm-hp-preview-right{display:none}.vm-hp-preview-canvas{padding:.8rem}.vm-hp-final{padding:2.2rem 1rem}}
+
+/* Clean canvas refinement: flatter, quieter, original (not a copy) */
+body{background:#0b0b0f}
+#chatzy-shadow-host{--cz-launcher:48px;--cz-launcher-open:44px;--cz-gap:14px;--cz-right:16px;--cz-bottom:16px}
+.vm-hp{background:#0b0b0f}
+.vm-hp-glow{display:none}
+.vm-hp .vm-eyebrow{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:#d6d3e0;letter-spacing:.1em}
+.vm-hp .grad{background:none;-webkit-background-clip:initial;color:#fff}
+.vm-btn-primary{box-shadow:none;border-radius:.8rem}
+.vm-btn-primary:hover{box-shadow:none}
+.vm-btn-ghost{border-radius:.8rem}
+.vm-card,.vm-hp-card{border-radius:1rem;background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.08)}
+.vm-card:hover,.vm-hp-card:hover{transform:none;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
+.vm-hp-card-featured{background:rgba(124,58,237,.08);border-color:rgba(167,139,250,.35)}
+.vm-icon-badge{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#e2e8f0}
+.vm-hp-preview{max-width:68rem;border-radius:1rem;background:#101016;box-shadow:0 24px 60px -28px rgba(0,0,0,.8)}
+.vm-hp-preview-canvas,.vm-ws-canvas{background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:22px 22px;background-color:#0e0e14}
+.vm-hp-scene,.vm-ws-scene{background:#15151d;border-color:rgba(255,255,255,.08);border-radius:.8rem}
+.vm-hp-timeline span{background:rgba(124,58,237,.35);border-color:rgba(167,139,250,.25)}
+.vm-hp-generate{background:#6d28d9}
+.vm-hp-final{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.1);border-radius:1rem}
+.vm-ws{background:#0b0b0f}
+.vm-ws-side{width:12.5rem;background:#0e0e14}
+.vm-ws-right{flex-basis:19rem;background:#0e0e14}
+.vm-ws-nav{border-radius:.6rem;font-weight:550}
+.vm-ws-nav-on{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+.vm-ws-new{background:#6d28d9;border-radius:.7rem}
+.vm-ws-canvas{border-radius:.9rem;max-height:66vh}
+.vm-ws-timeline{background:#101016;border-radius:.9rem}
+.vm-ws-clip{background:#15151d;border-radius:.7rem}
+.vm-ws-scene-on{border-color:#a78bfa;box-shadow:0 0 0 1px #a78bfa}
+@media(max-width:1100px){.vm-ws-right{flex-basis:17rem}}
